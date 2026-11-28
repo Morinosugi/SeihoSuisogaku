@@ -737,6 +737,49 @@ body.atend .head .brand{opacity:0;transition:opacity .8s}
 .dbox .rad input:focus-visible+span{outline:3px solid var(--foam);outline-offset:2px}
 @media (max-width:420px){.opts.two{grid-template-columns:1fr}}
 @media (min-width:1024px){.bignum{font-size:clamp(160px,22vw,300px)}.dateblock .big{font-size:clamp(140px,20vw,260px)}}
+
+/* ===== BUTTONS v3 : Glisse風（ガラス / 色つきガラス）。ここの変数だけで調整できます ===== */
+:root{
+  --lg-blur:4px;            /* ぼかし（すりガラス感）Glisse は3px */
+  --lg-sat:1.5;             /* 背景の色の濃さ（Glisse と同じ） */
+  --lg-glass-a:.22;         /* ふつうのガラスの白さ（乳白色）。Glisse は .6 */
+  --lg-glass-a-on:.34;      /* 押している間の白さ */
+  --lg-coral:224,77,102;    /* 主役ボタンの色 */
+  --lg-sky:49,166,246;      /* 副ボタン(.tint)の色 */
+    --lg-spring:cubic-bezier(.3,1.9,.5,1);
+}
+.snd,.ap,.about,.endbtn,.close,.nav button,.btn,.chip,.rad span,.ifoot button,.dclose{
+  background-color:rgba(236,248,252,var(--lg-glass-a));
+  background-image:var(--lg-rim,none),radial-gradient(120% 140% at var(--x) var(--y),rgba(255,255,255,.28),rgba(255,255,255,0) 46%);
+  background-size:100% 100%;
+  -webkit-backdrop-filter:blur(var(--lg-blur)) var(--lg-filter,brightness(1.1) saturate(var(--lg-sat)));
+  backdrop-filter:blur(var(--lg-blur)) var(--lg-filter,brightness(1.1) saturate(var(--lg-sat)));
+  transition:transform .6s var(--lg-spring),box-shadow .45s,background-color .35s,filter .35s}
+/* 主役のボタン：色つきガラス（Glisse の filled） */
+.btn.solid,.endbtn,.apply .btn,.rad input:checked+span{
+  background-color:rgba(var(--lg-coral),.58);
+  background-image:var(--lg-rim,none),radial-gradient(120% 140% at var(--x) var(--y),rgba(255,255,255,.40),rgba(255,255,255,0) 52%);
+  text-shadow:0 1px 6px rgba(80,0,20,.45);
+  box-shadow:inset 0 -10px 18px -8px rgba(120,0,40,.35),0 14px 34px -8px rgba(var(--lg-coral),.6),0 2px 8px rgba(0,22,64,.2)}
+/* 副ボタン：青い色つきガラス（tinted）。使うときは class="btn tint" */
+.btn.tint,.chip.hot{
+  background-color:rgba(var(--lg-sky),.32);
+  background-image:var(--lg-rim,none),radial-gradient(120% 140% at var(--x) var(--y),rgba(255,255,255,.32),rgba(255,255,255,0) 50%)}
+/* 押している間：白さが上がり、光が強まる（Glisse の data-pressed） */
+.snd[data-pressed],.about[data-pressed],.close[data-pressed],.nav button[data-pressed],.btn.tint[data-pressed],.chip[data-pressed],.ifoot button[data-pressed],.dclose[data-pressed],.btn:not(.solid)[data-pressed]{background-color:rgba(236,248,252,var(--lg-glass-a-on))}
+/* 動き：ホバーで少し浮き、押すとぷるんと縮む。光は指/マウスについてくる */
+@media (hover:hover){
+  .snd:hover,.about:hover,.endbtn:hover,.close:hover,.nav button:not([disabled]):hover,.btn:hover,.chip:hover,.rad:hover span,.ifoot button:hover,.dclose:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.08)}
+}
+.snd:active,.about:active,.endbtn:active,.close:active,.nav button:active,.btn:active,.chip:active,.rad:active span,.ifoot button:active,.dclose:active{transform:none;filter:brightness(.96)}
+@media (prefers-reduced-motion:reduce){.snd,.about,.endbtn,.close,.nav button,.btn,.chip,.rad span,.ifoot button,.dclose{transition:none}.snd:hover,.btn:hover,.endbtn:hover{transform:none}}
+/* ===== 霧の背景（Vanta Fog）：年表のあとの情報ページだけ ===== */
+/* .bgfx（不透明の背景、z-index:-1）より後ろに書く：同じ -1 なら、あとに書いた方が上に重なる */
+#fogwrap{position:absolute;inset:0;z-index:-1;clip-path:inset(0);pointer-events:none}
+#fog{position:fixed;inset:0;opacity:0;transition:opacity 1.4s ease}
+#fog.on{opacity:var(--fog-a,.42)}
+#fog canvas{display:block;width:100%!important;height:100%!important}
+@media (prefers-reduced-motion:reduce){#fogwrap{display:none}}
 </style>
 <script>
   (function(d) {
@@ -754,6 +797,18 @@ body.atend .head .brand{opacity:0;transition:opacity .8s}
   </filter><filter id="edge" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
     <feGaussianBlur stdDeviation="6"/>
     <feComponentTransfer><feFuncA type="linear" slope="2.4" intercept="-.35"/></feComponentTransfer>
+  </filter>
+  <filter id="lens2" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".008 .014" numOctaves="2" seed="7" result="n"/>
+    <feGaussianBlur in="n" stdDeviation="3" result="nb"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r0"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g0"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b0"/>
+    <feDisplacementMap in="r0" in2="nb" scale="52" xChannelSelector="R" yChannelSelector="G" result="r1"/>
+    <feDisplacementMap in="g0" in2="nb" scale="46" xChannelSelector="R" yChannelSelector="G" result="g1"/>
+    <feDisplacementMap in="b0" in2="nb" scale="40" xChannelSelector="R" yChannelSelector="G" result="b1"/>
+    <feComposite in="r1" in2="g1" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="rg"/>
+    <feComposite in="rg" in2="b1" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/>
   </filter></defs></svg>
 
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -822,6 +877,7 @@ body.atend .head .brand{opacity:0;transition:opacity .8s}
     <a class="btn solid gcta" href="#i-sponsor">ご協賛のお願い</a>
   </nav>
   <div class="bgfx" id="bgfx" aria-hidden="true"></div>
+  <div id="fogwrap" aria-hidden="true"><div id="fog"></div></div>
   <div class="rays" aria-hidden="true"></div>
   <div class="bubs" aria-hidden="true">
     <i class="bub" style="left:-70px;top:3%;width:210px;height:210px"></i>
@@ -1842,6 +1898,244 @@ $$('.shot img').forEach(i => { const f = () => { if (i.dataset.d) return; i.data
   };
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),8000);
   fetch(API,{signal:ctl.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{clearTimeout(to);draw(Array.isArray(j.media)?j.media:[])}).catch(()=>{clearTimeout(to);fail()});
+})();
+</script>
+<script>
+/* ===== Glisse-lite : ボタンの「ぷるん」と「ガラスの屈折」 =====
+   Glisse（button / press / spring / refraction / lens）の考え方を、Reactなしの素のJSに移したものです。
+   ・押した感じ：ばねで縮み、指でははっきり大きく、離すと弾んで戻る
+   ・屈折：ふちで背景が曲がり、赤・緑・青が少しずれる（Chrome / Edgeのみ。他はぼかしとふちの光だけ）
+   調整は CSS の :root（--lg-blur など）と、すぐ下の TUNE だけ。 */
+(() => {
+  'use strict';
+  const SEL = '.snd,.ap,.about,.endbtn,.close,.nav button,.btn,.chip,.rad span,.ifoot button,.dclose';
+  const TUNE = { bend: 1.3, dispersion: 1, rimShine: 0.3 };   // 曲がりの強さ / 色ずれ / ふちの光（0〜1）
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* ---------- ばね（Glisse spring.ts） ---------- */
+  const moving = new Set(); let raf = 0, last = 0;
+  function advance(s, dt) {
+    const x = s.v - s.t, v = s.vel, half = s.c / 2, d = half * half - s.k;
+    if (Math.abs(d) < 1e-4) { const e = Math.exp(-half * dt), b = v + half * x; s.v = s.t + e * (x + b * dt); s.vel = e * (v - half * b * dt); }
+    else if (d > 0) { const r = Math.sqrt(d), r1 = -half + r, r2 = -half - r, a = (v - r2 * x) / (r1 - r2), b = x - a;
+      s.v = s.t + a * Math.exp(r1 * dt) + b * Math.exp(r2 * dt); s.vel = a * r1 * Math.exp(r1 * dt) + b * r2 * Math.exp(r2 * dt); }
+    else { const w = Math.sqrt(-d), e = Math.exp(-half * dt), co = Math.cos(w * dt), si = Math.sin(w * dt);
+      s.v = s.t + e * (x * co + ((v + half * x) / w) * si); s.vel = e * (v * co - ((half * v + s.k * x) / w) * si); }
+  }
+  function tick(now) {
+    raf = 0; const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now;
+    for (const s of moving) {
+      advance(s, dt);
+      if (Math.abs(s.v - s.t) < 1e-4 && Math.abs(s.vel) < 1e-3) { s.v = s.t; s.vel = 0; moving.delete(s); }
+      s.paint(s.v);
+    }
+    if (moving.size) raf = requestAnimationFrame(tick);
+  }
+  function spring(v, k, c, paint) {
+    const s = { v, t: v, vel: 0, k, c, paint };
+    return {
+      set(t) {
+        s.t = t;
+        if (document.hidden || reduced()) { s.v = t; s.vel = 0; moving.delete(s); paint(t); return; }
+        moving.add(s);
+        if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+      },
+      tune(k2, c2) { s.k = k2; s.c = c2; }
+    };
+  }
+
+  /* ---------- 押した感じ（Glisse press.ts） ---------- */
+  const POINTER = { grow: 6, press: [417.6, 29.2], release: [230, 23.7] };
+  const TOUCH = { grow: 15, press: [515, 27.3], release: [250, 11.8] };
+  const states = new WeakMap();
+  function stateOf(el) {
+    let st = states.get(el);
+    if (st) return st;
+    const val = [1, 1, 0, 0];
+    const paint = () => { el.style.scale = val[0] + ' ' + val[1]; el.style.translate = val[2] + 'px ' + val[3] + 'px'; };
+    st = { val, sp: val.map((init, i) => spring(init, POINTER.release[0], POINTER.release[1], n => { val[i] = n; paint(); })) };
+    states.set(el, st); return st;
+  }
+  let cur = null;
+  const aim = (st, next, [k, c]) => st.sp.forEach((sp, i) => { sp.tune(k, c); sp.set(next[i] || 0); });
+  function track(e) {
+    const { el, box, feel, x0, y0 } = cur, st = stateOf(el);
+    const { width: w, height: h } = box;
+    const base = 1 + feel.grow / Math.max(w, h), aspect = w / h;
+    const dx = (e.clientX - x0) / aspect, dy = e.clientY - y0, len = Math.hypot(dx, dy);
+    if (!len) return aim(st, [base, base, 0, 0], feel.press);
+    const nx = dx / len, ny = dy / len, rubber = 1 - 1 / (1 + len / h / (5 * aspect));
+    const stretch = 1 + (6 / h) * rubber * Math.abs(Math.abs(nx) - Math.abs(ny)), horiz = Math.abs(nx) > Math.abs(ny);
+    aim(st, [base * (horiz ? stretch : 1 / stretch), base * (horiz ? 1 / stretch : stretch), nx * 8 * rubber, ny * 8 * rubber], feel.press);
+  }
+  function release(e) {
+    if (!cur || (e && e.pointerId !== cur.id)) return;
+    const { el, feel } = cur; cur = null; delete el.dataset.pressed;
+    aim(stateOf(el), [1, 1, 0, 0], feel.release);
+  }
+  document.addEventListener('pointerdown', e => {
+    if (cur || !e.isPrimary || e.button !== 0) return;
+    const el = e.target.closest && e.target.closest(SEL);
+    if (!el || el.matches(':disabled')) return;
+    el.dataset.pressed = '';
+    cur = { id: e.pointerId, el, x0: e.clientX, y0: e.clientY, box: el.getBoundingClientRect(), feel: e.pointerType === 'mouse' ? POINTER : TOUCH };
+    track(e);
+  }, true);
+  window.addEventListener('pointermove', e => { if (cur && e.pointerId === cur.id) track(e); });
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  window.addEventListener('blur', () => release());
+
+  /* ---------- ガラスのふちの屈折と光（Glisse lens.ts / refraction.ts） ---------- */
+  const CHROMIUM = /Chrom(?:e|ium)\//.test(navigator.userAgent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  let defs = null;
+  const container = () => {
+    if (defs && defs.isConnected) return defs;
+    const s = mk('svg', { width: 0, height: 0, 'aria-hidden': 'true' }); s.style.cssText = 'position:absolute;pointer-events:none';
+    defs = mk('defs', {}); s.append(defs); document.body.append(s); return defs;
+  };
+  const sdf = (x, y, hw, hh, r) => { const qx = Math.abs(x) - hw + r, qy = Math.abs(y) - hh + r;
+    return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r; };
+  /* ガラスの厚みで光が曲がる量（スネルの法則）。ふちが一番曲がる */
+  const profile = (bezel, thick) => {
+    const a = new Float32Array(128); let max = 0;
+    for (let i = 0; i < 128; i++) {
+      const t = Math.max(0.001, i / 127), surf = (1 - (1 - t) ** 4) ** 0.25;
+      const inc = Math.atan((1 - t) ** 3 / surf ** 3), ref = Math.asin(Math.sin(inc) / 1.5);
+      a[i] = Math.tan(inc - ref) * (thick + surf * bezel); max = Math.max(max, a[i]);
+    }
+    return { a, max };
+  };
+  function fieldMap(w, h, r, dens) {
+    const bezel = clamp(Math.min(w, h) * 0.3, 4, 14), { a, max } = profile(bezel, clamp(Math.min(w, h) * 0.3, 8, 18));
+    const cv = document.createElement('canvas'); cv.width = Math.ceil(w * dens); cv.height = Math.ceil(h * dens);
+    const cx = cv.getContext('2d'), img = cx.createImageData(cv.width, cv.height), hw = w / 2, hh = h / 2;
+    for (let y = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++) {
+      const px = (x + 0.5) * w / cv.width - hw, py = (y + 0.5) * h / cv.height - hh;
+      const qx = Math.abs(px) - (hw - r), qy = Math.abs(py) - (hh - r), ox = Math.max(qx, 0), oy = Math.max(qy, 0), len = Math.hypot(ox, oy);
+      const d = -sdf(px, py, hw, hh, r);
+      const nx = len > 0 ? ox / len * Math.sign(px) : qx > qy ? Math.sign(px) : 0;
+      const ny = len > 0 ? oy / len * Math.sign(py) : qx > qy ? 0 : Math.sign(py);
+      let shift = 0;
+      if (d >= 0 && d < bezel) { const s = d / bezel * 127, lo = Math.floor(s); shift = a[lo] + (a[Math.min(lo + 1, 127)] - a[lo]) * (s - lo); }
+      const i = (y * cv.width + x) * 4;
+      /* 内側の絵を、ふちへ引き寄せる向き（ガラスの外はみ出しなし） */
+      img.data[i] = Math.round(127.5 - nx * shift / max * 127.5);
+      img.data[i + 1] = Math.round(127.5 - ny * shift / max * 127.5);
+      img.data[i + 2] = 128; img.data[i + 3] = 255;
+    }
+    cx.putImageData(img, 0, 0);
+    return { url: cv.toDataURL(), scale: max * 2 };
+  }
+  /* ふちの細い光（上と左から当たり、右と下に反射） */
+  function rimMap(w, h, r, shine, dens) {
+    const cv = document.createElement('canvas'), cols = Math.max(1, Math.round(w * dens)), rows = Math.max(1, Math.round(h * dens));
+    cv.width = cols; cv.height = rows;
+    const cx = cv.getContext('2d'), img = cx.createImageData(cols, rows), hw = w / 2, hh = h / 2, W = 1.22, half = 0.5 / dens;
+    const corner = clamp(r, 0, Math.min(hw, hh));
+    for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
+      const x = (col + 0.5) / cols * w - hw, y = (row + 0.5) / rows * h - hh, depth = -sdf(x, y, hw, hh, corner);
+      if (depth < -half || depth > 2 * W) continue;
+      const qx = Math.abs(x) - hw + corner, qy = Math.abs(y) - hh + corner;
+      let nx = 0, ny = 0;
+      if (qx > 0 && qy > 0) { const l = Math.hypot(qx, qy); nx = Math.sign(x) * qx / l; ny = Math.sign(y) * qy / l; }
+      else if (qx > qy) nx = Math.sign(x); else ny = Math.sign(y);
+      const facing = Math.abs(nx + ny), along = Math.max(0, depth) / (W * Math.sqrt(Math.max(1, facing))), cover = clamp((depth + half) * dens, 0, 1);
+      const light = along < 1 ? shine * Math.min(1, facing) ** 1.5 * (1 - along ** 1.5) * cover : 0;
+      if (light <= 0) continue;
+      const i = (row * cols + col) * 4; img.data[i] = img.data[i + 1] = img.data[i + 2] = 255; img.data[i + 3] = Math.round(255 * light);
+    }
+    cx.putImageData(img, 0, 0);
+    return 'url("' + cv.toDataURL() + '")';
+  }
+  const fits = new Map(); let nfilter = 0;
+  function fit(el) {
+    const w = el.offsetWidth, h = el.offsetHeight;
+    if (!w || !h) return;
+    const cs = getComputedStyle(el), c = cs.borderTopLeftRadius;
+    const r = Math.min(w / 2, h / 2, c.endsWith('%') ? Math.min(w, h) * parseFloat(c) / 100 : parseFloat(c) || 0);
+    const dens = Math.min(devicePixelRatio || 1, 2), key = [w, h, r, dens].join('|');
+    let f = fits.get(key);
+    if (!f) {
+      f = { rim: rimMap(w, h, r, TUNE.rimShine, Math.min(devicePixelRatio || 1, 3)) };
+      if (CHROMIUM) {
+        const m = fieldMap(w, h, r, dens), id = 'glisse-lite-' + nfilter++, box = { x: 0, y: 0, width: w, height: h };
+        const flt = mk('filter', { id, ...box, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' });
+        flt.append(mk('feImage', { href: m.url, ...box, preserveAspectRatio: 'none', result: 'field' }));
+        const D = TUNE.dispersion, ch = [['r', 1 + 0.2 * D, '1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'], ['g', 1 + 0.1 * D, '0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0'], ['b', 1, '0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0']];
+        for (const [n, k, v] of ch) flt.append(
+          mk('feDisplacementMap', { in: 'SourceGraphic', in2: 'field', scale: m.scale * TUNE.bend * k, xChannelSelector: 'R', yChannelSelector: 'G', result: n + '-ray' }),
+          mk('feColorMatrix', { in: n + '-ray', type: 'matrix', values: v, result: n }));
+        flt.append(mk('feComposite', { in: 'r', in2: 'g', operator: 'arithmetic', k2: 1, k3: 1, result: 'rg' }),
+                   mk('feComposite', { in: 'rg', in2: 'b', operator: 'arithmetic', k2: 1, k3: 1 }));
+        container().append(flt);
+        f.filter = 'url("#' + id + '") brightness(1.1) saturate(var(--lg-sat))';
+      }
+      fits.set(key, f);
+    }
+    el.style.setProperty('--lg-rim', f.rim);
+    if (f.filter) el.style.setProperty('--lg-filter', f.filter);
+  }
+
+  /* 大きさが変わったとき・新しく出たときに、アイドル時間でガラスを作り直す */
+  const idle = window.requestIdleCallback ? cb => requestIdleCallback(cb, { timeout: 600 }) : cb => setTimeout(cb, 60);
+  const queue = new Set(); let queued = false;
+  const flush = () => { queued = false; const a = [...queue]; queue.clear(); a.forEach(fit); };
+  const want = el => { queue.add(el); if (!queued) { queued = true; idle(flush); } };
+  const ro = new ResizeObserver(es => es.forEach(e => want(e.target)));
+  const seen = new WeakSet();
+  const scan = root => (root.querySelectorAll ? root.querySelectorAll(SEL) : []).forEach(el => { if (!seen.has(el)) { seen.add(el); ro.observe(el); } });
+  const start = () => {
+    scan(document);
+    new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches(SEL) && !seen.has(n)) { seen.add(n); ro.observe(n); } scan(n); } }))).observe(document.body, { childList: true, subtree: true });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<script>
+/* ===== Vanta Fog：情報ページ（#info）が見えている間だけ動かす =====
+   ・年表の画面では動かさない（読み込みもしない。#info に近づいてから読み込む）
+   ・読み込みに失敗しても、今までの背景のまま（何も壊れない）
+   ・動きを減らす設定のときは、使わない
+   色は FOG の中だけ。濃さは CSS の --fog-a。 */
+(() => {
+  const FOG = {
+    highlight: 0x7fc0dc,   // 明るいもや（泡色より少し濃く：白い文字が読めるように）
+    midtone:   0x31a6f6,   // 空
+    lowlight:  0x06336a,   // 深い青
+    base:      0x0b5598,   // 情報ページの背景に近い青
+    blur: 0.6, zoom: 1, speed: 0.8,
+    ratio: 0.7             // 描く細かさ（小さいほど軽い。霧はぼかしなので 0.7 でも気づかない）
+  };
+  const wrap = document.getElementById('fogwrap'), el = document.getElementById('fog'), info = document.getElementById('info');
+  if (!wrap || !el || !info || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const THREE = ['https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js'];
+  const VANTA = ['https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.fog.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.fog.min.js'];
+  const load = src => new Promise((ok, ng) => { const s = document.createElement('script'); s.src = src; s.async = true; s.onload = ok; s.onerror = ng; document.head.appendChild(s); });
+  const first = async list => { for (const u of list) { try { await load(u); return true; } catch (e) {} } return false; };
+  let ready = null, fx = null, seen = false;
+  const ensure = () => ready || (ready = (async () => {
+    if (!(window.THREE || await first(THREE))) return false;
+    return !!(window.VANTA && window.VANTA.FOG) || await first(VANTA);
+  })().then(ok => { if (!ok) ready = null; return ok; }));
+  const start = async () => {
+    if (fx || document.hidden || !(await ensure()) || !seen || fx) return;
+    try {
+      fx = window.VANTA.FOG({ el, mouseControls: false, touchControls: false, gyroControls: false, minHeight: 200, minWidth: 200,
+        highlightColor: FOG.highlight, midtoneColor: FOG.midtone, lowlightColor: FOG.lowlight, baseColor: FOG.base,
+        blurFactor: FOG.blur, zoom: FOG.zoom, speed: FOG.speed });
+      try { if (fx.renderer) fx.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, FOG.ratio)); } catch (e) {}
+      el.classList.add('on');
+    } catch (e) { fx = null; }
+  };
+  const stop = () => { el.classList.remove('on'); if (fx) { try { fx.destroy(); } catch (e) {} fx = null; } };
+  /* #info の手前 800px で読み込みだけ先に済ませ、実際に見えたら動かし、見えなくなったら止める */
+  new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) ensure(); }, { rootMargin: '800px 0px' }).observe(info);
+  new IntersectionObserver(es => { seen = es.some(e => e.isIntersecting); seen ? start() : stop(); }).observe(info);
+  document.addEventListener('visibilitychange', () => { document.hidden ? stop() : (seen && start()); });
 })();
 </script>
 </body>
