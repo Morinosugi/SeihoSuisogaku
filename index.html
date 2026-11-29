@@ -679,6 +679,68 @@ html.modal-open{ overflow:hidden }
 .gs-stage.used .gs-idle,.gs-stage.used .gs-tap{ display:none }
 .gs-stage:hover .gs-track{ opacity:.8 }
 @media(prefers-reduced-motion:reduce){ .gs-track,.gs-idle,.gs-tap,.gs-dot::after{ animation:none } .gs-idle{ display:none } }
+
+/* =====================================================================
+   【追加】CONCERT：20周年記念演奏会への入口（実績のあとに置く）
+   ・左に写真、右に珊瑚色のパネル。スマホでは、写真が上・パネルが下
+   ・パネルの色は GOAL と同じ #c44659（白い文字のコントラスト比 約4.8）
+   ・クラス名は、ほかとぶつからないよう、すべて cn- で始める
+   ===================================================================== */
+#concert .inner > *{ grid-column:1 / 13 }          /* 写真を大きく見せるため、版面いっぱいに広げる */
+.cn-card{ display:grid; grid-template-columns:minmax(0,1fr); background:#c44659; color:#fff }
+.cn-photo{ position:relative; margin:0; aspect-ratio:16/10; background:var(--base); overflow:hidden }
+.cn-photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block }
+.cn-panel{ display:flex; flex-direction:column; gap:18px; padding:26px 22px 24px }
+@media(min-width:760px){                            /* PC：左に写真、右にパネル */
+  .cn-card{ grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) }
+  .cn-photo{ aspect-ratio:auto; min-height:440px }
+  .cn-panel{ padding:30px 26px 26px }
+}
+
+/* 題名と日付 */
+.cn-title{ margin:0; font-size:clamp(24px,4.6vw,30px); line-height:1.4; font-weight:500; letter-spacing:.04em }
+.cn-date{ display:flex; align-items:flex-end; gap:16px; padding-bottom:16px; border-bottom:1px solid rgba(255,255,255,.75) }
+.cn-time{ display:block; font:400 clamp(48px,11vw,62px)/1 Anton,sans-serif; letter-spacing:.02em; white-space:nowrap }
+.cn-w{ margin-left:.3em; font:500 16px "Kiwi Maru",serif; letter-spacing:.04em }
+.cn-prog{ font-size:12px; line-height:1.5 }
+.cn-prog p{ margin:0; font-size:inherit; line-height:inherit }
+.cn-prog .cn-prog-t{ font-size:14px; font-weight:500 }
+
+/* スポンサー募集（白いカード） */
+.cn-sponsor{ padding:18px 18px 20px; border-radius:12px; background:#fff; color:var(--base) }
+.cn-sponsor h3{ margin:0 0 6px; font-size:20px; font-weight:500; letter-spacing:.04em }
+.cn-sponsor p{ margin:0 0 14px; font-size:13px; line-height:1.8; text-wrap:pretty }   /* text-wrap：行の途中での不自然な折り返しを防ぐ */
+.cn-btns{ position:relative; display:grid; grid-template-columns:1fr 1fr; gap:12px }
+
+/* ボタン（企業／個人）と、特設サイトへのリンク。
+   押せる部分は高さ48px以上。ホバー・フォーカス・押した時は、色を重ねて知らせる（Material Design 3 の「状態レイヤー」） */
+.cn-btn{
+  --cn-btn-fg:#fff;                                  /* 文字の色。読みやすさを優先するなら var(--base)（茶色）に変える */
+  position:relative; display:flex; align-items:center; justify-content:center; min-height:64px;
+  border-radius:8px; background:var(--sub); color:var(--cn-btn-fg);
+  font:500 24px "Kiwi Maru",serif; letter-spacing:.08em; text-decoration:none; overflow:hidden;
+}
+.cn-link{
+  position:relative; display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px;
+  padding:6px 8px 6px 18px; border-radius:8px; background:#fff; color:var(--base);
+  font:500 15px "Kiwi Maru",serif; letter-spacing:.04em; text-decoration:none;
+}
+.cn-btn::after,.cn-link::after{ content:""; position:absolute; inset:0; border-radius:inherit; background:currentColor; opacity:0; transition:opacity .2s; pointer-events:none }
+@media(hover:hover){ .cn-btn:hover::after,.cn-link:hover::after{ opacity:.08 } }
+.cn-btn:focus-visible::after,.cn-link:focus-visible::after{ opacity:.12 }
+.cn-btn:active::after,.cn-link:active::after{ opacity:.16 }
+.cn-btn:focus-visible{ outline:3px solid var(--base); outline-offset:3px }
+.cn-link:focus-visible{ outline:3px solid #fff; outline-offset:3px }
+.cn-go{ flex:none; display:grid; place-items:center; width:32px; height:32px; border-radius:6px; background:var(--sub); color:#fff }
+.cn-go svg{ width:18px; height:18px }
+
+/* イラスト（人物・メガホン）を置くときの位置。画像を用意したら、HTML側のコメントを外す */
+.cn-fig{ position:absolute; left:6px; bottom:0; height:84px; width:auto; pointer-events:none }
+.cn-horn{ position:absolute; left:14px; top:-22px; height:28px; width:auto; pointer-events:none }
+.cn-linkwrap{ position:relative }
+
+/* メニューが11項目になったので、背の低い画面では文字を少し小さくする */
+@media(max-height:700px){ #menu a{ font-size:clamp(26px,6.8vh,64px) } }
 </style>
 </head>
 <body class="loading">
@@ -695,6 +757,7 @@ html.modal-open{ overflow:hidden }
   <a href="#week">WEEKLY<small>活動日</small></a>
   <a href="#year">YEAR<small>年間予定</small></a>
   <a href="#achievements">RESULTS<small>実績</small></a>
+  <a href="#concert">CONCERT<small>演奏会</small></a>
   <a href="#qa">Q&amp;A<small>質問</small></a>
   <a href="#visit">VISIT<small>見学</small></a>
   <a href="#instruments">INSTRUMENTS<small>楽器</small></a>
@@ -735,7 +798,7 @@ html.modal-open{ overflow:hidden }
 </div>
 
 <section id="about" class="section-light">
-<div class="folio r">01<small>/09</small></div>
+<div class="folio r">01<small>/10</small></div>
   <div class="inner reveal">
     <div class="section-label">01 ABOUT</div>
     <div class="about-sec">
@@ -751,7 +814,7 @@ html.modal-open{ overflow:hidden }
   </div>
 </section>
 <section id="goal" class="section-accent">
-<div class="folio l">02<small>/09</small></div>
+<div class="folio l">02<small>/10</small></div>
   <div class="inner reveal">
     <div class="section-label">02 GOAL</div>
     <h2>目標</h2>
@@ -784,7 +847,7 @@ html.modal-open{ overflow:hidden }
 </section>
 
 <section id="week" class="section-sub">
-<div class="folio r">03<small>/09</small></div>
+<div class="folio r">03<small>/10</small></div>
   <div class="inner reveal">
     <div class="section-label">03 WEEKLY</div>
     <h2>1週間の活動</h2>
@@ -800,7 +863,7 @@ html.modal-open{ overflow:hidden }
 </section>
 
 <section id="year" class="section-light">
-<div class="folio l">04<small>/09</small></div>
+<div class="folio l">04<small>/10</small></div>
   <div class="inner reveal">
     <div class="section-label">04 YEAR</div>
     <h2>年間スケジュール</h2>
@@ -823,7 +886,7 @@ html.modal-open{ overflow:hidden }
 </section>
 
 <section id="achievements" class="section-dark">
-<div class="folio r">05<small>/09</small></div>
+<div class="folio r">05<small>/10</small></div>
   <div class="inner reveal">
     <div class="section-label">05 RESULTS</div>
     <h2>実績</h2>
@@ -839,10 +902,62 @@ html.modal-open{ overflow:hidden }
   </div>
 </section>
 
-<section id="qa" class="section-sub">
-<div class="folio l">06<small>/09</small></div>
+<!-- ============ 【追加】06 CONCERT：20周年記念演奏会への入口（実績のあと） ============ -->
+<section id="concert" class="section-light" aria-labelledby="cn-h">
+<div class="folio l">06<small>/10</small></div>
   <div class="inner reveal">
-    <div class="section-label">06 Q&amp;A</div>
+    <div class="section-label">06 CONCERT</div>
+    <div class="cn-card">
+
+      <!-- 写真：いまはスライドで使っている Teien1.png。差し替えるときは src と alt を直してください -->
+      <figure class="cn-photo">
+        <img src="2027/event/Teien1.png" alt="過去の定期演奏会で、指揮者のもとで演奏する部員たち" loading="lazy" decoding="async">
+      </figure>
+
+      <div class="cn-panel">
+        <h2 id="cn-h" class="cn-title">木曽青峰高校<br>20周年記念演奏会</h2>
+
+        <!-- 日付。曜日は2027年7月25日＝日曜日 -->
+        <div class="cn-date">
+          <time class="cn-time" datetime="2027-07-25" aria-label="7月25日 日曜日">7/25<span class="cn-w">(日)</span></time>
+          <!-- プログラムは未定。決まったら、この3行を書き換える（または消す） -->
+          <div class="cn-prog">
+            <p class="cn-prog-t">プログラム未定</p>
+            <p>1. ------------------</p>
+            <p>2. ------------------</p>
+            <p>3. ------------------</p>
+          </div>
+        </div>
+
+        <!-- スポンサー募集。どちらのボタンも、特設サイトの「ご協賛のお願い」へ -->
+        <div class="cn-sponsor">
+          <h3>スポンサー募集</h3>
+          <p>ご協賛いただける企業・団体・個人の皆さまにご協賛をお願いしております。</p>
+          <div class="cn-btns">
+            <a class="cn-btn" href="2027teien/#i-sponsor" aria-label="企業・団体の方のご協賛（特設サイトへ）">企業</a>
+            <a class="cn-btn" href="2027teien/#i-sponsor" aria-label="個人の方のご協賛（特設サイトへ）">個人</a>
+            <!-- 人物のイラストを置くとき：画像を用意して、下の行のコメントを外す -->
+            <!-- <img class="cn-fig" src="2027/concert/figure.svg" alt="" width="40" height="84" loading="lazy"> -->
+          </div>
+        </div>
+
+        <!-- 特設サイトへのリンク -->
+        <div class="cn-linkwrap">
+          <!-- メガホンのイラストを置くとき：画像を用意して、下の行のコメントを外す -->
+          <!-- <img class="cn-horn" src="2027/concert/horn.svg" alt="" width="28" height="28" loading="lazy"> -->
+          <a class="cn-link" href="2027teien/">記念演奏会特設サイト
+            <span class="cn-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="qa" class="section-sub">
+<div class="folio r">07<small>/10</small></div>
+  <div class="inner reveal">
+    <div class="section-label">07 Q&amp;A</div>
     <h2>よくある質問</h2>
     <div class="qa-list stagger">
       <div class="qa-row q"><div class="qa-avatar">新</div><div class="bubble">僕、未経験なんですが、、</div></div>
@@ -871,9 +986,9 @@ html.modal-open{ overflow:hidden }
 </section>
 
 <section id="visit" class="section-light">
-<div class="folio r">07<small>/09</small></div>
+<div class="folio l">08<small>/10</small></div>
   <div class="inner reveal">
-    <div class="section-label">07 VISIT</div>
+    <div class="section-label">08 VISIT</div>
     <h2>見学・体験入部</h2>
     <div class="visit-info">
       <ul>
@@ -930,9 +1045,9 @@ html.modal-open{ overflow:hidden }
 </section>
 
 <section id="instruments" class="section-light">
-<div class="folio l">08<small>/09</small></div>
+<div class="folio r">09<small>/10</small></div>
   <div class="inner reveal">
-    <div class="section-label">08 INSTRUMENTS</div>
+    <div class="section-label">09 INSTRUMENTS</div>
     <h2>楽器紹介</h2>
     <p>木管・金管・パーカッション、いろいろな楽器があります。ガチャをまわして、<span class="mark">どの楽器が出るか</span>、ためしてみてください。</p>
     <div class="gacha" id="gacha">
@@ -954,9 +1069,9 @@ html.modal-open{ overflow:hidden }
 </section>
 
 <section id="insta" class="section-dark">
-<div class="folio r">09<small>/09</small></div>
+<div class="folio l">10<small>/10</small></div>
   <div class="inner reveal">
-    <div class="section-label">09 INSTAGRAM</div>
+    <div class="section-label">10 INSTAGRAM</div>
     <h2>最新の活動報告</h2>
     <a class="insta-follow" href="https://www.instagram.com/shwo._.official" target="_blank" rel="noopener">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.7 0 3.06.01 4.12.06 1.07.05 1.79.22 2.43.46.66.26 1.21.6 1.76 1.15.55.55.89 1.1 1.15 1.76.24.64.41 1.36.46 2.43.05 1.06.06 1.42.06 4.14s-.01 3.08-.06 4.14c-.05 1.07-.22 1.79-.46 2.43-.26.66-.6 1.21-1.15 1.76-.55.55-1.1.89-1.76 1.15-.64.24-1.36.41-2.43.46-1.06.05-1.42.06-4.14.06s-3.08-.01-4.14-.06c-1.07-.05-1.79-.22-2.43-.46-.66-.26-1.21-.6-1.76-1.15-.55-.55-.89-1.1-1.15-1.76-.24-.64-.41-1.36-.46-2.43C2.01 15.08 2 14.72 2 12s.01-3.08.06-4.14c.05-1.07.22-1.79.46-2.43.26-.66.6-1.21 1.15-1.76.55-.55 1.1-.89 1.76-1.15.64-.24 1.36-.41 2.43-.46C8.92 2.01 9.28 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm5.25-3.5a1.17 1.17 0 1 0 0 2.34 1.17 1.17 0 0 0 0-2.34z"/></svg>
