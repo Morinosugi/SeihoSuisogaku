@@ -681,63 +681,47 @@ html.modal-open{ overflow:hidden }
 @media(prefers-reduced-motion:reduce){ .gs-track,.gs-idle,.gs-tap,.gs-dot::after{ animation:none } .gs-idle{ display:none } }
 
 /* =====================================================================
-   【追加】CONCERT：20周年記念演奏会への入口（実績のあとに置く）
-   ・左に写真、右に珊瑚色のパネル。スマホでは、写真が上・パネルが下
-   ・パネルの色は GOAL と同じ #c44659（白い文字のコントラスト比 約4.8）
-   ・クラス名は、ほかとぶつからないよう、すべて cn- で始める
+   CONCERT：スポットライト
+   ・スクロールすると光が舞台を探り、広がって全体が照らされる
+   ・写真と案内は黄金比（61.8：38.2）。スマホは上下、PCは左右
+   ・--open は 0（暗転）〜1（全灯）。ページ下部のスクリプトが書き換える
+   ・クラス名は、すべて cc- で始める
    ===================================================================== */
-#concert .inner > *{ grid-column:1 / 13 }          /* 写真を大きく見せるため、版面いっぱいに広げる */
-.cn-card{ display:grid; grid-template-columns:minmax(0,1fr); background:#c44659; color:#fff }
-.cn-photo{ position:relative; margin:0; aspect-ratio:16/10; background:var(--base); overflow:hidden }
-.cn-photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block }
-.cn-panel{ display:flex; flex-direction:column; gap:18px; padding:26px 22px 24px }
-@media(min-width:760px){                            /* PC：左に写真、右にパネル */
-  .cn-card{ grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) }
-  .cn-photo{ aspect-ratio:auto; min-height:440px }
-  .cn-panel{ padding:30px 26px 26px }
+#concert{ padding:0; background:var(--base); color:#fff; scroll-margin-top:0; --open:1 }
+.cc-stage{ position:relative; display:grid; overflow:hidden; height:100vh; height:100svh; min-height:560px; padding-top:56px; box-sizing:border-box;
+  grid-template-rows:minmax(0,61.8fr) minmax(min-content,38.2fr) }
+.cc-photo{ position:relative; margin:0; min-height:0 }
+.cc-photo::after{ content:""; position:absolute; inset:55% 0 0; background:linear-gradient(transparent,rgba(40,20,15,.7)) }
+.cc-photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block }
+.cc-info{ position:relative; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:10px; padding:44px 6% 18px; background:#c44659 }
+.cc-date{ position:absolute; left:5%; top:0; transform:translateY(-62%); font:400 clamp(80px,25vw,150px)/1 Anton,sans-serif; white-space:nowrap }
+.cc-date small{ margin-left:.4em; font:500 18px "Kiwi Maru",serif }
+#concert h2{ margin:0; font-size:clamp(22px,6vw,38px); line-height:1.45; letter-spacing:.04em; text-wrap:balance }
+.cc-place{ margin:0; font-size:14px; line-height:1.7 }
+.cc-btn{ display:flex; align-items:center; justify-content:center; min-height:52px; width:100%; max-width:360px; border-radius:26px; background:#fff; color:var(--base); font-size:16px; text-decoration:none }
+.cc-sub{ display:inline-flex; align-items:center; min-height:44px; color:#fff; font-size:13px; text-underline-offset:4px }
+.cc-btn:hover{ background:#f6ecea }
+.cc-btn:focus-visible,.cc-sub:focus-visible{ outline:3px solid #fff; outline-offset:3px }
+
+/* スポットライト：JavaScript が動き、「動きを減らす」設定でないときだけ表示する */
+.cc-light,.cc-title{ display:none }
+@media(min-width:900px){                                   /* PC：左右に黄金比 */
+  .cc-stage{ grid-template-rows:minmax(0,1fr); grid-template-columns:minmax(0,61.8fr) minmax(0,38.2fr) }
+  .cc-info{ padding:40px 40px 40px 48px }
+  .cc-date{ top:12%; left:0; transform:translateX(-38%); font-size:clamp(110px,12vw,180px) }
 }
-
-/* 題名と日付 */
-.cn-title{ margin:0; font-size:clamp(24px,4.6vw,30px); line-height:1.4; font-weight:500; letter-spacing:.04em }
-.cn-date{ display:flex; align-items:flex-end; gap:16px; padding-bottom:16px; border-bottom:1px solid rgba(255,255,255,.75) }
-.cn-time{ display:block; font:400 clamp(48px,11vw,62px)/1 Anton,sans-serif; letter-spacing:.02em; white-space:nowrap }
-.cn-w{ margin-left:.3em; font:500 16px "Kiwi Maru",serif; letter-spacing:.04em }
-.cn-prog{ font-size:12px; line-height:1.5 }
-.cn-prog p{ margin:0; font-size:inherit; line-height:inherit }
-.cn-prog .cn-prog-t{ font-size:14px; font-weight:500 }
-
-/* スポンサー募集（白いカード） */
-.cn-sponsor{ padding:18px 18px 20px; border-radius:12px; background:#fff; color:var(--base) }
-.cn-sponsor h3{ margin:0 0 6px; font-size:20px; font-weight:500; letter-spacing:.04em }
-.cn-sponsor p{ margin:0 0 14px; font-size:13px; line-height:1.8; text-wrap:pretty }   /* text-wrap：行の途中での不自然な折り返しを防ぐ */
-.cn-btns{ position:relative; display:grid; grid-template-columns:1fr 1fr; gap:12px }
-
-/* ボタン（企業／個人）と、特設サイトへのリンク。
-   押せる部分は高さ48px以上。ホバー・フォーカス・押した時は、色を重ねて知らせる（Material Design 3 の「状態レイヤー」） */
-.cn-btn{
-  --cn-btn-fg:#fff;                                  /* 文字の色。読みやすさを優先するなら var(--base)（茶色）に変える */
-  position:relative; display:flex; align-items:center; justify-content:center; min-height:64px;
-  border-radius:8px; background:var(--sub); color:var(--cn-btn-fg);
-  font:500 24px "Kiwi Maru",serif; letter-spacing:.08em; text-decoration:none; overflow:hidden;
+@media(prefers-reduced-motion:no-preference){
+  .js #concert{ --open:0; height:220vh; height:220svh }    /* この高さの分だけ、照明が変化する時間になる */
+  .js .cc-stage{ position:sticky; top:0 }
+  /* 暗転の中に丸い光。--x --y は光の位置、--r は半径（スクリプトが書き換える） */
+  .js .cc-light{ display:block; position:absolute; inset:0; z-index:2; pointer-events:none; opacity:var(--dark,1);
+    background:radial-gradient(circle var(--r,16vmax) at var(--x,30%) var(--y,40%),
+      rgba(255,244,214,.08) 0, rgba(255,244,214,.14) 92%, rgba(20,10,8,.96) 108%) }
+  .js .cc-title{ display:block; position:absolute; left:0; right:0; bottom:12%; z-index:3; text-align:center; pointer-events:none;
+    font:400 clamp(44px,12vw,110px)/1.1 Anton,sans-serif; letter-spacing:.1em; opacity:calc(1 - var(--open) * 3) }
+  .js .cc-stage:focus-within .cc-light,.js .cc-stage:focus-within .cc-title{ display:none }   /* キーボード操作では照明をよける */
 }
-.cn-link{
-  position:relative; display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px;
-  padding:6px 8px 6px 18px; border-radius:8px; background:#fff; color:var(--base);
-  font:500 15px "Kiwi Maru",serif; letter-spacing:.04em; text-decoration:none;
-}
-.cn-btn::after,.cn-link::after{ content:""; position:absolute; inset:0; border-radius:inherit; background:currentColor; opacity:0; transition:opacity .2s; pointer-events:none }
-@media(hover:hover){ .cn-btn:hover::after,.cn-link:hover::after{ opacity:.08 } }
-.cn-btn:focus-visible::after,.cn-link:focus-visible::after{ opacity:.12 }
-.cn-btn:active::after,.cn-link:active::after{ opacity:.16 }
-.cn-btn:focus-visible{ outline:3px solid var(--base); outline-offset:3px }
-.cn-link:focus-visible{ outline:3px solid #fff; outline-offset:3px }
-.cn-go{ flex:none; display:grid; place-items:center; width:32px; height:32px; border-radius:6px; background:var(--sub); color:#fff }
-.cn-go svg{ width:18px; height:18px }
-
-/* イラスト（人物・メガホン）を置くときの位置。画像を用意したら、HTML側のコメントを外す */
-.cn-fig{ position:absolute; left:6px; bottom:0; height:84px; width:auto; pointer-events:none }
-.cn-horn{ position:absolute; left:14px; top:-22px; height:28px; width:auto; pointer-events:none }
-.cn-linkwrap{ position:relative }
+@media(max-height:559px){ .js #concert{ height:auto; --open:1 } .js .cc-stage{ position:relative; height:auto } .js .cc-light,.js .cc-title{ display:none } .cc-photo{ min-height:240px } }
 
 /* メニューが11項目になったので、背の低い画面では文字を少し小さくする */
 @media(max-height:700px){ #menu a{ font-size:clamp(26px,6.8vh,64px) } }
@@ -756,8 +740,8 @@ html.modal-open{ overflow:hidden }
   <a href="#goal">GOAL<small>目標</small></a>
   <a href="#week">WEEKLY<small>活動日</small></a>
   <a href="#year">YEAR<small>年間予定</small></a>
-  <a href="#achievements">RESULTS<small>実績</small></a>
   <a href="#concert">CONCERT<small>演奏会</small></a>
+  <a href="#achievements">RESULTS<small>実績</small></a>
   <a href="#qa">Q&amp;A<small>質問</small></a>
   <a href="#visit">VISIT<small>見学</small></a>
   <a href="#instruments">INSTRUMENTS<small>楽器</small></a>
@@ -885,10 +869,29 @@ html.modal-open{ overflow:hidden }
   </div>
 </section>
 
+<!-- ============ 05 CONCERT：スポットライト（YEAR のあと） ============ -->
+<section id="concert" aria-labelledby="cn-h">
+  <div class="cc-stage">
+    <!-- 写真：差し替えるときは src と alt を直してください -->
+    <figure class="cc-photo">
+      <img src="2027/event/Teien1.png" alt="過去の定期演奏会で、指揮者のもとで演奏する部員たち" decoding="async">
+    </figure>
+    <div class="cc-info">
+      <time class="cc-date" datetime="2027-07-25" aria-label="7月25日 日曜日">7.25<small>(日)</small></time>
+      <h2 id="cn-h">20周年記念<br>定期演奏会</h2>
+      <p class="cc-place">木曽文化公園文化ホール／入場無料<br>皆さまのご来場をお待ちしております。</p>
+      <a class="cc-btn" href="2027teien/">特設サイトを見る →</a>
+      <a class="cc-sub" href="2027teien/#i-sponsor">ご協賛のお願いはこちら</a>
+    </div>
+    <div class="cc-light" aria-hidden="true"></div>
+    <div class="cc-title" aria-hidden="true">CONCERT</div>
+  </div>
+</section>
+
 <section id="achievements" class="section-dark">
-<div class="folio r">05<small>/10</small></div>
+<div class="folio r">06<small>/10</small></div>
   <div class="inner reveal">
-    <div class="section-label">05 RESULTS</div>
+    <div class="section-label">06 RESULTS</div>
     <h2>実績</h2>
     <div class="ach-hero">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3z"/></svg>
@@ -902,57 +905,7 @@ html.modal-open{ overflow:hidden }
   </div>
 </section>
 
-<!-- ============ 【追加】06 CONCERT：20周年記念演奏会への入口（実績のあと） ============ -->
-<section id="concert" class="section-light" aria-labelledby="cn-h">
-<div class="folio l">06<small>/10</small></div>
-  <div class="inner reveal">
-    <div class="section-label">06 CONCERT</div>
-    <div class="cn-card">
 
-      <!-- 写真：いまはスライドで使っている Teien1.png。差し替えるときは src と alt を直してください -->
-      <figure class="cn-photo">
-        <img src="2027/event/Teien1.png" alt="過去の定期演奏会で、指揮者のもとで演奏する部員たち" loading="lazy" decoding="async">
-      </figure>
-
-      <div class="cn-panel">
-        <h2 id="cn-h" class="cn-title">木曽青峰高校<br>20周年記念演奏会</h2>
-
-        <!-- 日付。曜日は2027年7月25日＝日曜日 -->
-        <div class="cn-date">
-          <time class="cn-time" datetime="2027-07-25" aria-label="7月25日 日曜日">7/25<span class="cn-w">(日)</span></time>
-          <!-- プログラムは未定。決まったら、この3行を書き換える（または消す） -->
-          <div class="cn-prog">
-            <p class="cn-prog-t">プログラム未定</p>
-            <p>1. ------------------</p>
-            <p>2. ------------------</p>
-            <p>3. ------------------</p>
-          </div>
-        </div>
-
-        <!-- スポンサー募集。どちらのボタンも、特設サイトの「ご協賛のお願い」へ -->
-        <div class="cn-sponsor">
-          <h3>スポンサー募集</h3>
-          <p>ご協賛いただける企業・団体・個人の皆さまにご協賛をお願いしております。</p>
-          <div class="cn-btns">
-            <a class="cn-btn" href="2027teien/#i-sponsor" aria-label="企業・団体の方のご協賛（特設サイトへ）">企業</a>
-            <a class="cn-btn" href="2027teien/#i-sponsor" aria-label="個人の方のご協賛（特設サイトへ）">個人</a>
-            <!-- 人物のイラストを置くとき：画像を用意して、下の行のコメントを外す -->
-            <!-- <img class="cn-fig" src="2027/concert/figure.svg" alt="" width="40" height="84" loading="lazy"> -->
-          </div>
-        </div>
-
-        <!-- 特設サイトへのリンク -->
-        <div class="cn-linkwrap">
-          <!-- メガホンのイラストを置くとき：画像を用意して、下の行のコメントを外す -->
-          <!-- <img class="cn-horn" src="2027/concert/horn.svg" alt="" width="28" height="28" loading="lazy"> -->
-          <a class="cn-link" href="2027teien/">記念演奏会特設サイト
-            <span class="cn-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section id="qa" class="section-sub">
 <div class="folio r">07<small>/10</small></div>
@@ -1432,20 +1385,29 @@ let revealed = false;
   requestAnimationFrame(tick);
 })(loadT0);
 
-function goSlide(direction){
+function goSlide(direction, byWheel){
   if(inputLocked || body.classList.contains('open')) return;
   if(stagePhase === 'stage'){
     if(direction > 0 && current === slides.length - 1){ leaveStage(); lockInputBriefly(); return }
     current = Math.max(0, Math.min(slides.length - 1, current + direction));
-    renderSlides(); lockInputBriefly();
+    renderSlides();
+    if(!byWheel) lockInputBriefly();   // ホイールは、アニメーションの完了を待たない
   } else if(stagePhase === 'free' && direction < 0 && scrollY <= 0){
     enterStage(); lockInputBriefly();
   }
 }
-let lastWheel = 0;
+const WHEEL_STEP = 220;   // 回し続けたときに1枚進む間隔(ミリ秒)。小さいほど速い
+let lastWheel = 0, lastStep = 0, lastAbs = 0;
 addEventListener('wheel', e=>{
   if(stagePhase === 'stage') e.preventDefault();
-  if(Math.abs(e.deltaY) > 10){ const now = performance.now(); if(now - lastWheel > 160) goSlide(Math.sign(e.deltaY)); lastWheel = now }   // 慣性スクロールで連続して届くwheelは「1回の操作」と数える（スライドが2枚飛ぶ／スクロールの勢いで急にスライドへ戻るのを防ぐ）
+  const abs = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 33 : 1);   // 行単位で届くブラウザにも対応
+  if(abs <= 10) return;
+  const now = performance.now();
+  const newGesture = now - lastWheel > 160;                        // 一度止めてから回した
+  const keepTurning = stagePhase === 'stage' && abs >= 50 && abs >= lastAbs   // 回し続けている(弱まる慣性は除く)
+                      && now - lastStep > WHEEL_STEP;
+  lastWheel = now; lastAbs = abs;
+  if(newGesture || keepTurning){ lastStep = now; goSlide(Math.sign(e.deltaY), true) }
 }, {passive:false});
 
 let touchStartY;
@@ -1817,6 +1779,31 @@ const GCAL = { calendarId:'6408564f5ccb1c6c80a817a559239101c7b20e7a86ee8b4439145
   frame(performance.now());                                   // 最初の五線を描く
 })();
 
+</script>
+<script>
+/* CONCERT の照明：区画をスクロールした量を --open（0〜1）に変え、光を動かす */
+(()=>{
+  const sec = document.getElementById('concert');
+  let waiting = false;
+  function update(){
+    waiting = false;
+    const range = sec.offsetHeight - innerHeight;                      // 照明の変化に使える距離
+    const p = range > 0 ? -sec.getBoundingClientRect().top / range : 1;
+    const o = Math.min(1, Math.max(0, p / .75));                       // 残り25%は全灯のまま見せる
+    const move = Math.min(1, o / .6);                                  // 前半：光が舞台を探る
+    const grow = Math.max(0, (o - .6) / .4);                           // 後半：光が広がる
+    const set = (k, v)=> sec.style.setProperty(k, v);
+    set('--open', o.toFixed(3));
+    set('--x', (50 - 30 * Math.cos(move * Math.PI * 2) * (1 - move)).toFixed(1) + '%');   // 左から右へ振れて中央で止まる
+    set('--y', (35 + 10 * Math.sin(move * Math.PI)).toFixed(1) + '%');
+    set('--r', (16 + grow * grow * 150).toFixed(1) + 'vmax');
+    set('--dark', (1 - grow * grow).toFixed(3));
+  }
+  const request = ()=>{ if(!waiting){ waiting = true; requestAnimationFrame(update) } };
+  addEventListener('scroll', request, {passive:true});
+  addEventListener('resize', request);
+  update();
+})();
 </script>
 </body>
 </html>
