@@ -1066,6 +1066,12 @@ const EVENTS = [
   { tag:'SEP', cat:'9月 · Concert', title:'木曽の手仕事市での演奏', photos:1,
     body:'木曽の手仕事市で演奏しました。地域の方々に楽しんでいただけました。',
     img:'2027/event/Teshigoto.jpg', alt:'木曽の手仕事市での演奏の様子' },
+  { tag:'OCT', cat:'10月 · Concert', title:'JA祭りでの演奏', photos:1,
+    body:'JA祭りで演奏しました。もうちょっとでハロウィンなので昨年に引き続き今年もカチューシャをつけて演奏しました。',
+    img:'2027/event/ja.jpg', alt:'JA祭りでの演奏の様子' },
+  { tag:'NOV', cat:'11月 · Concert', title:'木曽病院祭での演奏', photos:1,
+    body:'木曽病院祭で演奏しました。地域の方々に楽しんでいただけました。',
+    img:'2027/event/hospital.jpg', alt:'木曽病院祭での演奏の様子' },
 ];
 
 const INSTA_API = 'https://suibu-insta-api.sugiko-morinosugi.workers.dev/';
@@ -1226,7 +1232,7 @@ EVENTS.forEach((ev, idx)=>{
     : photoBox('', ev.img, ev.alt, ev.tag);
   slide.innerHTML = `
     ${photoHTML}
-    <div class="event-num">0${idx+1}<small>/0${EVENTS.length}</small></div>
+    <div class="event-num">0${idx+1}<small>/${EVENTS.length}</small></div>
     <div class="event-text">
       <i>${ev.cat}</i>
       <h3>${ev.title}</h3>
