@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2b86cb">
 <meta name="format-detection" content="telephone=no">
-<title>木曽青峰高校20周年記念定期演奏会</title>
-<meta name="description" content="木曽青峰高校吹奏楽部の20周年記念定期演奏会。2027年7月25日、木曽文化公園文化ホール。山から川へ、そして海へ。20年のあゆみをたどる特設ページ。">
+<title>木曽青峰高校20周年記念演奏会</title>
+<meta name="description" content="木曽青峰高校吹奏楽部の20周年記念演奏会。2027年7月25日、木曽文化公園文化ホール。山から川へ、そして海へ。20年のあゆみをたどる特設ページ。">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://seihosuisogaku.morinosugi.com/2027teien/">
 <meta property="og:url" content="https://seihosuisogaku.morinosugi.com/2027teien/">
@@ -16,19 +16,19 @@
 <meta name="twitter:card" content="summary_large_image"> -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="木曽青峰高校20周年記念定期演奏会">
+<meta property="og:title" content="木曽青峰高校20周年記念演奏会">
 <meta property="og:description" content="2027年7月25日、木曽文化公園文化ホール。入場無料。山から川へ、そして海へ。20年のあゆみをたどる特設ページです。">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Event",
-"name":"木曽青峰高校20周年記念定期演奏会",
+"name":"木曽青峰高校20周年記念演奏会",
 "startDate":"2027-07-25",
 "url":"https://seihosuisogaku.morinosugi.com/2027teien/",
 "eventStatus":"https://schema.org/EventScheduled",
 "eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
 "inLanguage":"ja",
 "location":{"@type":"Place","name":"木曽文化公園文化ホール","address":{"@type":"PostalAddress","postalCode":"399-6101","addressRegion":"長野県","addressLocality":"木曽郡木曽町","streetAddress":"日義4898-37","addressCountry":"JP"}},
-"description":"木曽青峰高校吹奏楽部の20周年記念定期演奏会です。入場無料。",
+"description":"木曽青峰高校吹奏楽部の20周年記念演奏会です。入場無料。",
 "organizer":{"@type":"Organization","name":"木曽青峰高校吹奏楽部"},
 "isAccessibleForFree":true,
 "offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
@@ -42,19 +42,15 @@
 
   gtag('config', 'G-251N5Q4N4J');
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/ahd7ucz.css">
 <style>
 /* Layout concept: one full-screen sea drawn on the GPU (WebGL shaders). Intro (particle "20") -> click -> a current of light drifts sideways; one ring per year 2007-2027 (DOM buttons riding the current), ring tint = best contest result. At the end the sea calms and announces the concert; scrolling on reveals the real information. */
 :root{
   --brown:#542c23; --coral:#e04d66; --sky:#31a6f6; --foam:#a1d3e3; --kelp:#c9cf9d; --wine:#950452; --sand:#cf9a5e; --deep:#0288d9; --abyss:#010a1c;
   --ink:#fff; --ink-soft:rgba(255,255,255,.82);
-  /* フォント：見出し=Zen Maru Gothic（やわらかい丸ゴシック）／本文=Zen Kaku Gothic New／数字・英字=Jost（細い幾何学的な書体）。Anton は「20」の粒の形にだけ使います */
-  --mincho:"ten-mincho","a-otf-ryumin-pr6n","Hiragino Mincho ProN","Yu Mincho",serif;
-  --mincho-s:"a-otf-ryumin-pr6n","ten-mincho","Hiragino Mincho ProN","Yu Mincho",serif;
-  --gothic:"fot-tsukuardgothic-std","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
-  --num:Jost,"Zen Kaku Gothic New",system-ui,sans-serif;
+  /* フォントは Adobe Fonts の「筑紫A丸ゴシック」1種類だけ。別の書体にするときは、下の --font の先頭の名前だけを書き換えます（Adobe Fonts のプロジェクトに、その書体を追加しておく） */
+  --font:"fot-tsukuardgothic-std","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
   --R:34px;
   color-scheme:dark;
 }
@@ -62,7 +58,7 @@
 html,body{margin:0}
 html{overflow:hidden;scrollbar-gutter:stable}
 html.free{overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth}
-body{background:linear-gradient(180deg,#2b86cb,#0273bd);color:var(--ink);font-family:var(--gothic);-webkit-font-smoothing:antialiased}
+body{background:linear-gradient(180deg,#2b86cb,#0273bd);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:none;cursor:grab}
 body.drag #gl{cursor:grabbing}
 body.atend #gl,body.atend .mk .ring{touch-action:pan-y}
@@ -87,7 +83,7 @@ body.atend #gl,body.atend .mk .ring{touch-action:pan-y}
 .mk .stem{position:absolute;left:0;bottom:calc(var(--R)*var(--k));width:1px;height:var(--h);background:linear-gradient(transparent,rgba(255,255,255,.55));pointer-events:none}
 .mk .stem::after{content:"";position:absolute;left:-2.5px;top:-3px;width:6px;height:6px;border-radius:50%;background:rgb(var(--tint))}
 .mk .lb{position:absolute;left:0;bottom:calc(var(--R)*var(--k) + var(--h) + 10px);transform:translateX(-50%);text-align:center;white-space:nowrap;pointer-events:none;opacity:calc(.62 + .38*var(--n));text-shadow:0 1px 10px rgba(0,25,60,.55)}
-.mk .lb b{display:block;font:300 34px/1.1 var(--num);letter-spacing:.1em;transform:scale(calc(1 + .5*var(--n)));transform-origin:50% 100%;will-change:transform}
+.mk .lb b{display:block;font:300 34px/1.1 var(--font);letter-spacing:.1em;transform:scale(calc(1 + .5*var(--n)));transform-origin:50% 100%;will-change:transform}
 .mk.big .lb b{font-size:40px}
 .mk .lb em{display:block;font-style:normal;font-size:12px;letter-spacing:.1em;margin-top:4px;color:rgba(255,255,255,.88)}
 .mk.g .lb em{color:#ffc2cc}.mk.s .lb em{color:var(--foam)}
@@ -95,20 +91,14 @@ body.atend #gl,body.atend .mk .ring{touch-action:pan-y}
 .head{transition:opacity .5s;position:fixed;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;
   padding:calc(24px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px));pointer-events:none}
 body.deep .head{opacity:0;pointer-events:none}
-.brand{display:flex;align-items:center;gap:12px;font-family:var(--mincho);font-weight:500;font-size:16px;letter-spacing:.06em;line-height:1.3;text-shadow:0 1px 10px rgba(0,30,70,.45)}
-.brand small{display:block;font-family:var(--num);font-weight:400;font-size:11px;letter-spacing:.24em;opacity:.9;margin-top:3px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--font);font-weight:500;font-size:16px;letter-spacing:.06em;line-height:1.3;text-shadow:0 1px 10px rgba(0,30,70,.45)}
+.brand small{display:block;font-family:var(--font);font-weight:400;font-size:11px;letter-spacing:.24em;opacity:.9;margin-top:3px}
 .mark{position:relative;width:34px;height:34px;flex:none;display:grid;place-items:center}
 .mark svg{width:34px;height:30px}
 .mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .ctl{display:flex;gap:10px;align-items:center}
 .snd{pointer-events:auto;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0}
-.ap{pointer-events:auto;width:48px;height:48px;border-radius:50%;display:none;place-items:center;cursor:pointer;padding:0}
-.ap{display:none!important}
-.ap svg{width:20px;height:20px}
-.ap .i-play,.ap .i-replay{display:none}
-.ap[data-s=play] .i-pause,.ap[data-s=replay] .i-pause{display:none}
-.ap[data-s=play] .i-play,.ap[data-s=replay] .i-replay{display:block}
-body.deep .snd,body.deep .ap{pointer-events:none}
+
 .snd:focus-visible,.about:focus-visible,.close:focus-visible,#intro:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .snd svg{width:20px;height:20px}
 .snd .off{display:none}.snd.muted .on{display:none}.snd.muted .off{display:block}
@@ -118,13 +108,13 @@ body.deep .snd,body.deep .ap{pointer-events:none}
 .intro-text{position:relative;text-align:center;display:grid;gap:.7em;padding:0 max(18px,env(safe-area-inset-left,0px));margin-top:-2vh;text-shadow:0 2px 22px rgba(0,25,60,.55)}
 .intro-text::before{content:"";position:absolute;inset:-14% -10%;z-index:-1;background:radial-gradient(closest-side,rgba(8,36,96,.34),transparent);pointer-events:none}
 .intro-text p,.intro-text h1{margin:0;line-height:1.45;text-wrap:balance}
-.l1{font-family:var(--mincho);font-weight:500;font-size:clamp(14px,1.9vw,24px);letter-spacing:.12em}
-.l2{font-family:var(--num);font-weight:200;font-size:clamp(26px,4.6vw,64px);letter-spacing:.02em;line-height:1.3!important}
-.l3{font-family:var(--mincho);font-weight:500;font-size:clamp(14px,1.9vw,24px);letter-spacing:.1em}
+.l1{font-family:var(--font);font-weight:500;font-size:clamp(14px,1.9vw,24px);letter-spacing:.12em}
+.l2{font-family:var(--font);font-weight:300;font-size:clamp(26px,4.6vw,64px);letter-spacing:.02em;line-height:1.3!important}
+.l3{font-family:var(--font);font-weight:500;font-size:clamp(14px,1.9vw,24px);letter-spacing:.1em}
 .ch{display:inline-block;white-space:pre;opacity:0;filter:blur(10px);animation:chin 1.1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d) * 1ms)}
 @keyframes chin{to{opacity:1;filter:blur(0)}}
 .g .ch{animation:none;opacity:0}
-.cta{position:absolute;left:0;right:0;bottom:calc(48px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:18px;font-family:var(--num);font-size:12px;letter-spacing:.34em;opacity:0;animation:chin 1.2s 3.4s forwards}
+.cta{position:absolute;left:0;right:0;bottom:calc(48px + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:18px;font-family:var(--font);font-size:12px;letter-spacing:.34em;opacity:0;animation:chin 1.2s 3.4s forwards}
 .g .cta{animation:none}
 .cta svg{width:190px;height:26px;overflow:visible}
 .cta path{stroke:#fff;fill:none;stroke-width:1.2;stroke-dasharray:6 400;animation:flow 3.2s ease-in-out infinite}
@@ -132,8 +122,8 @@ body.deep .snd,body.deep .ap{pointer-events:none}
 
 #ui{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.2s .4s}
 #ui.on{opacity:1}
-body.nohint .hint,body.atend .hint,body.atend .legend,body.atend .about{opacity:0!important;pointer-events:none!important;transition:opacity .6s}
-.hint{position:absolute;left:50%;bottom:calc(66px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);text-align:center;font-family:var(--num);font-size:11px;letter-spacing:.3em;line-height:1.9;display:grid;justify-items:center;gap:10px;width:max-content;max-width:90vw;text-shadow:0 1px 8px rgba(0,30,70,.5)}
+body.nohint .hint,body.atend .hint,body.atend .legend{opacity:0!important;pointer-events:none!important;transition:opacity .6s}
+.hint{position:absolute;left:50%;bottom:calc(66px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);text-align:center;font-family:var(--font);font-size:11px;letter-spacing:.3em;line-height:1.9;display:grid;justify-items:center;gap:10px;width:max-content;max-width:90vw;text-shadow:0 1px 8px rgba(0,30,70,.5)}
 .hint .knob{display:flex;align-items:center}
 .hint .knob i{display:block;width:44px;height:1px;background:rgba(255,255,255,.65)}
 .hint .knob b{display:block;width:12px;height:20px;border-radius:7px;border:1px solid #fff;margin:0 8px;position:relative}
@@ -144,20 +134,20 @@ body.nohint .hint,body.atend .hint,body.atend .legend,body.atend .about{opacity:
 .legend i{display:block;width:12px;height:12px;border-radius:50%;border:1.5px solid #fff}
 .legend .g{background:var(--coral);border-color:var(--coral)}
 .legend .s{background:var(--foam);border-color:var(--foam)}
-.bar{position:absolute;left:max(24px,env(safe-area-inset-left,0px));right:max(24px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));height:18px;display:flex;align-items:flex-end;justify-content:space-between;font-family:var(--num);font-size:11px;letter-spacing:.2em}
+.bar{position:absolute;left:max(24px,env(safe-area-inset-left,0px));right:max(24px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));height:18px;display:flex;align-items:flex-end;justify-content:space-between;font-family:var(--font);font-size:11px;letter-spacing:.2em}
 .bar .track{position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.28)}
 .bar .fill{position:absolute;left:0;right:0;bottom:0;height:1px;background:#fff;transform:scaleX(0);transform-origin:left}
 .bar span{position:relative;top:-4px}
-.about{pointer-events:auto;position:absolute;right:max(24px,env(safe-area-inset-right,0px));bottom:calc(44px + env(safe-area-inset-bottom,0px));font-family:var(--num);font-size:12px;letter-spacing:.24em;cursor:pointer;padding:13px 22px;border-radius:999px}
+.about{pointer-events:auto;position:absolute;right:max(24px,env(safe-area-inset-right,0px));bottom:calc(44px + env(safe-area-inset-bottom,0px));font-family:var(--font);font-size:12px;letter-spacing:.24em;cursor:pointer;padding:13px 22px;border-radius:999px}
 
 .panel{position:fixed;top:0;bottom:0;right:0;z-index:8;width:min(470px,100%);padding:calc(56px + env(safe-area-inset-top,0px)) max(28px,env(safe-area-inset-right,0px)) calc(36px + env(safe-area-inset-bottom,0px)) 36px;
   background:linear-gradient(180deg,#06305c,#041f40);box-shadow:-20px 0 60px rgba(0,10,30,.35);border-left:1px solid rgba(161,211,227,.3);
   transform:translateX(102%);transition:transform .6s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:16px;overflow:auto}
 .panel.open{transform:none}
-.panel .tag{font-family:var(--num);font-size:12px;letter-spacing:.28em;color:var(--foam)}
-.panel .yr{font-family:var(--num);font-weight:300;font-size:clamp(64px,10vw,100px);line-height:1;letter-spacing:.03em;color:var(--foam)}
+.panel .tag{font-family:var(--font);font-size:12px;letter-spacing:.28em;color:var(--foam)}
+.panel .yr{font-family:var(--font);font-weight:300;font-size:clamp(64px,10vw,100px);line-height:1;letter-spacing:.03em;color:var(--foam)}
 .panel .yr.gold{color:var(--coral)}
-.panel h2{margin:0;font-family:var(--mincho);font-weight:500;font-size:clamp(20px,2.8vw,26px);line-height:1.55;text-wrap:balance}
+.panel h2{margin:0;font-family:var(--font);font-weight:500;font-size:clamp(20px,2.8vw,26px);line-height:1.55;text-wrap:balance}
 .panel p{margin:0;font-size:15px;line-height:2;color:var(--ink-soft);max-width:34em}
 .panel dl{margin:0;display:grid;grid-template-columns:7em 1fr;gap:0}
 .panel dl>div{display:contents}
@@ -168,33 +158,24 @@ body.nohint .hint,body.atend .hint,body.atend .legend,body.atend .about{opacity:
 .dot.g{background:var(--coral)}.dot.s{background:var(--foam)}.dot.n{background:var(--sand)}
 .close{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:20px;line-height:1;padding:0}
 .nav{margin-top:auto;display:flex;gap:12px;padding-top:12px}
-.nav button{flex:1;padding:14px;min-height:48px;border-radius:999px;font-family:var(--num);font-size:12px;letter-spacing:.2em;cursor:pointer}
+.nav button{flex:1;padding:14px;min-height:48px;border-radius:999px;font-family:var(--font);font-size:12px;letter-spacing:.2em;cursor:pointer}
 .nav button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .nav button[disabled]{opacity:.4;cursor:default}
 .src{font-size:11.5px!important;color:rgba(255,255,255,.6)!important;line-height:1.8!important}
 
 .endcap{position:fixed;z-index:2;left:38%;right:5%;top:17%;display:grid;gap:10px;justify-items:start;opacity:0;transform:translateY(14px);transition:opacity 1s,transform 1s;pointer-events:none;text-shadow:0 2px 18px rgba(0,20,50,.6)}
 .endcap.on{opacity:1;transform:none}
-.endcap .e1{margin:0;font-family:var(--num);font-size:14px;letter-spacing:.34em;color:var(--coral)}
-.endcap .e2{margin:0;font-family:var(--mincho);font-weight:500;font-size:clamp(28px,4.6vw,62px);line-height:1.35;letter-spacing:.04em}
-.endcap .e3{margin:0;font-family:var(--num);font-weight:300;font-size:clamp(44px,7vw,100px);line-height:1;letter-spacing:.03em;color:var(--foam)}
+.endcap .e1{margin:0;font-family:var(--font);font-size:14px;letter-spacing:.34em;color:var(--coral)}
+.endcap .e2{margin:0;font-family:var(--font);font-weight:500;font-size:clamp(28px,4.6vw,62px);line-height:1.35;letter-spacing:.04em}
+.endcap .e3{margin:0;font-family:var(--font);font-weight:300;font-size:clamp(44px,7vw,100px);line-height:1;letter-spacing:.03em;color:var(--foam)}
 .endcap .e3 small{font-size:.4em;letter-spacing:.2em;color:#fff}
 .endcap .e4{margin:0;font-size:15px;letter-spacing:.1em}
-.endbtn{margin-top:8px;padding:14px 30px;min-height:50px;border-radius:999px;font-family:var(--mincho);font-weight:500;font-size:15px;letter-spacing:.12em;cursor:pointer}
-.endcap.on .endbtn{pointer-events:auto}
-.endbtn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
 .stage{height:calc(100svh + 170px)}
-#info{position:relative;z-index:4;color:#fff;font-family:var(--gothic);
+#info{position:relative;z-index:4;color:#fff;font-family:var(--font);
   background:linear-gradient(180deg,#010a1c 0,#06336a 7%,#0b5598 20%,#1067ae 38%,#1572bd 56%,#1169b0 74%,#0b5493 90%,#094a85 100%)}
 #info::before{content:"";position:absolute;left:0;right:0;top:-170px;height:170px;background:linear-gradient(180deg,rgba(1,10,28,0),#010a1c);pointer-events:none}
 #info [hidden]{display:none!important}
-.rays{position:absolute;left:0;right:0;top:0;height:1000px;pointer-events:none;opacity:.6;
-  background:conic-gradient(from 160deg at 50% -10%,transparent 0 2%,rgba(214,238,247,.12) 3.5%,transparent 5%,transparent 7%,rgba(214,238,247,.08) 8.5%,transparent 10%,transparent 12%,rgba(214,238,247,.10) 13.5%,transparent 15%,transparent 100%);
-  -webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
-.bubs{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.bub{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.22),rgba(255,255,255,.03) 70%);animation:bob 10s ease-in-out infinite}
-@keyframes bob{50%{translate:0 -24px}}
 .iw{position:relative;max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 
 /* 区画：色の帯で区切る（濃い帯／ふつう を交互に） */
@@ -208,34 +189,32 @@ body.nohint .hint,body.atend .hint,body.atend .legend,body.atend .about{opacity:
 
 /* 見出し：大きな番号＋英字＋日本語 */
 .shead{display:flex;align-items:flex-end;gap:clamp(14px,3vw,28px);margin-bottom:clamp(24px,4vw,40px)}
-.shead .no{font:200 clamp(64px,12vw,116px)/.78 var(--num);color:rgba(255,255,255,.4);letter-spacing:-.02em}
-.shead .en{display:block;font:500 12px var(--num);letter-spacing:.4em;color:#d6eef7;margin-bottom:8px}
-.sh{margin:0;font-family:var(--mincho);font-weight:700;font-size:clamp(28px,5vw,44px);line-height:1.35}
-.mini{margin:0 0 6px;font:500 13px var(--gothic);letter-spacing:.22em;color:#d6eef7}
+.shead .no{font:300 clamp(64px,12vw,116px)/.78 var(--font);color:rgba(255,255,255,.4);letter-spacing:-.02em}
+.shead .en{display:block;font:500 12px var(--font);letter-spacing:.4em;color:#d6eef7;margin-bottom:8px}
+.sh{margin:0;font-family:var(--font);font-weight:700;font-size:clamp(28px,5vw,44px);line-height:1.35}
+.mini{margin:0 0 6px;font:500 13px var(--font);letter-spacing:.22em;color:#d6eef7}
 
 /* ボタンの形（すりガラスの見た目は、いちばん下でまとめて当てます） */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:54px;margin:18px 12px 0 0;padding:.8em 2.1em;border-radius:999px;text-decoration:none;font-family:var(--mincho);font-weight:700;letter-spacing:.1em;font-size:15.5px;line-height:1.4;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:54px;margin:18px 12px 0 0;padding:.8em 2.1em;border-radius:999px;text-decoration:none;font-family:var(--font);font-weight:700;letter-spacing:.1em;font-size:15.5px;line-height:1.4;cursor:pointer}
 .btn[disabled]{opacity:.6;cursor:default}
-.chip{padding:10px 18px;border-radius:999px;text-decoration:none;font:500 12px var(--num);letter-spacing:.2em;min-height:44px;display:inline-flex;align-items:center}
 :focus-visible{outline-color:#fff}
 
 /* 1. 開催のご案内：日付を主役に、「いつ・どこで・いくら」を大きく */
 .ticket{text-align:center;padding-top:clamp(6px,3vw,30px)}
-.ticket .e1{font:500 13px var(--num);letter-spacing:.34em;color:#ffd0d8;max-width:none;text-align:center}
-.ticket .lh{margin:14px 0 0;font-family:var(--mincho);font-weight:700;font-size:clamp(24px,5.4vw,50px);line-height:1.45;letter-spacing:.04em;text-wrap:balance}
+.ticket .e1{font:500 13px var(--font);letter-spacing:.34em;color:#ffd0d8;max-width:none;text-align:center}
+.ticket .lh{margin:14px 0 0;font-family:var(--font);font-weight:700;font-size:clamp(24px,5.4vw,50px);line-height:1.45;letter-spacing:.04em;text-wrap:balance}
 .dateblock{position:relative;display:grid;place-items:center;margin-top:clamp(14px,3vw,28px);isolation:isolate}
-.dateblock .big{font:200 clamp(120px,32vw,300px)/.95 var(--num);letter-spacing:.01em;color:#fff;text-shadow:0 0 60px rgba(255,255,255,.35);max-width:none;text-align:center;position:relative;z-index:1}
-.dateblock .sun{font:300 clamp(14px,2.4vw,22px) var(--num);letter-spacing:.5em;color:#d6eef7;max-width:none;text-align:center;margin-top:-6px;position:relative;z-index:1}
+.dateblock .big{font:300 clamp(120px,32vw,300px)/.95 var(--font);letter-spacing:.01em;color:#fff;text-shadow:0 0 60px rgba(255,255,255,.35);max-width:none;text-align:center;position:relative;z-index:1}
+.dateblock .sun{font:300 clamp(14px,2.4vw,22px) var(--font);letter-spacing:.5em;color:#d6eef7;max-width:none;text-align:center;margin-top:-6px;position:relative;z-index:1}
 .rp{position:absolute;left:50%;top:46%;width:min(76vw,540px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:1px solid rgba(255,255,255,.5);opacity:0;animation:rip 7s ease-out infinite;z-index:0}
 .rp:nth-child(2){animation-delay:-2.3s}.rp:nth-child(3){animation-delay:-4.6s}
 @keyframes rip{0%{transform:scale(.35);opacity:0}15%{opacity:.7}100%{transform:scale(1.25);opacity:0}}
 .keys{display:grid;grid-template-columns:1.1fr 1.4fr .8fr;gap:0 clamp(18px,3vw,40px);margin-top:clamp(34px,6vw,60px);text-align:left}
 .key{border-top:3px solid #fff;padding-top:16px}
-.key .k{display:block;font:500 12px var(--num);letter-spacing:.3em;color:#d6eef7}
-.key b{display:block;margin-top:10px;font:700 clamp(24px,3.2vw,36px)/1.35 var(--mincho)}
+.key .k{display:block;font:500 12px var(--font);letter-spacing:.3em;color:#d6eef7}
+.key b{display:block;margin-top:10px;font:700 clamp(24px,3.2vw,36px)/1.35 var(--font)}
 .key em{display:block;margin-top:10px;font-style:normal;font-size:13.5px;line-height:1.8;color:rgba(255,255,255,.92)}
 .ticket .actions{margin-top:8px}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:38px}
 .rows{margin:14px 0 0}
 .rows>div{display:grid;grid-template-columns:9em 1fr;gap:6px 16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.32)}
 .rows>div:last-child{border-bottom:1px solid rgba(255,255,255,.32)}
@@ -246,48 +225,35 @@ body.nohint .hint,body.atend .hint,body.atend .legend,body.atend .about{opacity:
 .shot{position:relative;margin:0;overflow:hidden;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);box-shadow:0 20px 50px rgba(0,30,80,.3)}
 .shot img{display:block;width:100%;height:100%;object-fit:cover}
 .shot::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 8px rgba(255,255,255,.08);pointer-events:none}
-.shot.arch{width:100%;max-width:380px;justify-self:center;aspect-ratio:4/5;border-radius:999px 999px 28px 28px}
-.shot.round{width:100%;max-width:400px;justify-self:center;aspect-ratio:1;border-radius:50%}
 .shot.soft{aspect-ratio:4/3;border-radius:24px}
-.shot.empty{display:grid;place-items:center;text-align:center;padding:24px;color:#e8f6fb;font-size:13px;line-height:1.7;border-style:dashed}
-.shot.empty img{display:none}
-.shot.empty::before{content:attr(data-label)}
 
 /* 01 メッセージ */
-.split{display:grid;gap:34px}
-.vt{font-family:var(--mincho);font-weight:700;color:#fff;font-size:clamp(40px,11vw,60px);line-height:1.3;max-width:none!important;letter-spacing:.2em;text-align:center;opacity:.92}
 
 /* 02 部の紹介 */
-.split2{display:grid;gap:34px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:28px 0;border-top:3px solid #fff;border-bottom:1px solid rgba(255,255,255,.32)}
-.stat{padding:20px 8px 18px;text-align:center}
-.stat+.stat{border-left:1px solid rgba(255,255,255,.32)}
-.stat b{display:block;font:300 clamp(46px,10vw,74px)/1 var(--num);color:#fff;letter-spacing:.02em}
-.stat span{display:block;font-size:13.5px;font-weight:500;letter-spacing:.14em;margin-top:8px}
 .src{font-size:12px!important;color:rgba(255,255,255,.7)!important;margin-top:22px!important;line-height:1.8!important}
 
 /* 03 プログラム */
 .stages{list-style:none;margin:0;padding:0;border-top:3px solid #fff}
 .stages li{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.32)}
-.stages .no{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 7px rgba(255,255,255,.12);font:300 26px var(--num);letter-spacing:.04em}
-.stages h3{margin:0 0 4px;font:700 19px var(--mincho)}
+.stages .no{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 7px rgba(255,255,255,.12);font:300 26px var(--font);letter-spacing:.04em}
+.stages h3{margin:0 0 4px;font:700 19px var(--font)}
 .stages p{font-size:14.5px!important}
 .scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
 
 /* 04 ご協賛 */
 .steps{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:0 28px;grid-template-columns:repeat(3,1fr)}
 .steps li{padding:18px 0 0;border-top:1px solid rgba(255,255,255,.4);font-size:14.5px;line-height:1.85}
-.steps b{display:block;font:500 13px var(--num);letter-spacing:.28em;color:#ffd0d8;margin-bottom:6px}
+.steps b{display:block;font:500 13px var(--font);letter-spacing:.28em;color:#ffd0d8;margin-bottom:6px}
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;border-top:3px solid #fff}
 .tier{display:flex;flex-direction:column;gap:6px;padding:26px 24px;border-bottom:1px solid rgba(255,255,255,.32)}
 .tier+.tier{border-left:1px solid rgba(255,255,255,.32)}
 .tier:first-child{padding-left:0}
-.tier h3{margin:0;font:700 19px var(--mincho)}
-.tier .amt{font:300 38px/1.3 var(--num)!important;letter-spacing:.03em;color:#fff!important}
+.tier h3{margin:0;font:700 19px var(--font)}
+.tier .amt{font:300 38px/1.3 var(--font)!important;letter-spacing:.03em;color:#fff!important}
 .tier .perk{font-size:14px!important;line-height:1.85!important}
 .tier .btn{margin:14px 0 0;align-self:flex-start;min-height:46px;padding:.6em 1.4em;font-size:14px}
 .apply{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;margin-top:44px;padding:30px 0;border-top:3px solid #fff;border-bottom:1px solid rgba(255,255,255,.32)}
-.apply h3{margin:0;font:700 clamp(22px,3.6vw,30px) var(--mincho)}
+.apply h3{margin:0;font:700 clamp(22px,3.6vw,30px) var(--font)}
 .apply p{font-size:14.5px!important;margin-top:6px!important}
 .apply .btn{margin:0;min-height:60px;font-size:17px}
 .rows.plain{margin-top:24px}
@@ -297,14 +263,14 @@ body.nohint .hint,body.atend .hint,body.atend .legend,body.atend .about{opacity:
 .dlg::backdrop{background:rgba(1,12,32,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .dlg[open]{animation:dlgin .5s cubic-bezier(.2,.9,.3,1)}
 @keyframes dlgin{from{opacity:0;transform:translateY(26px) scale(.97)}}
-.dbox{max-height:min(90svh,920px);overflow:auto;overscroll-behavior:contain;border-radius:28px;padding:clamp(26px,5vw,44px);background:linear-gradient(180deg,#0e5ca3,#083d74);box-shadow:0 40px 100px rgba(0,10,40,.55),inset 0 1px 0 rgba(255,255,255,.25);font-family:var(--gothic)}
+.dbox{max-height:min(90svh,920px);overflow:auto;overscroll-behavior:contain;border-radius:28px;padding:clamp(26px,5vw,44px);background:linear-gradient(180deg,#0e5ca3,#083d74);box-shadow:0 40px 100px rgba(0,10,40,.55),inset 0 1px 0 rgba(255,255,255,.25);font-family:var(--font)}
 .dclose{position:absolute;top:14px;right:14px;z-index:3;width:46px;height:46px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;padding:0;display:grid;place-items:center}
-.dsub{font:500 12px var(--num);letter-spacing:.4em;color:#d6eef7;margin:0 0 6px;padding-right:52px}
-.dbox h2{margin:0 0 8px;font:700 clamp(24px,4vw,30px)/1.4 var(--mincho);padding-right:52px}
+.dsub{font:500 12px var(--font);letter-spacing:.4em;color:#d6eef7;margin:0 0 6px;padding-right:52px}
+.dbox h2{margin:0 0 8px;font:700 clamp(24px,4vw,30px)/1.4 var(--font);padding-right:52px}
 .dbox p{margin:0}
 .fset{border:0;margin:28px 0 0;padding:0;min-width:0}
-.fset legend{padding:0;margin-bottom:12px;font:700 14px var(--gothic);letter-spacing:.1em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.fset legend b{font:500 13px var(--num);color:#ffd0d8;letter-spacing:.2em}
+.fset legend{padding:0;margin-bottom:12px;font:700 14px var(--font);letter-spacing:.1em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fset legend b{font:500 13px var(--font);color:#ffd0d8;letter-spacing:.2em}
 .opts{display:grid;gap:10px}
 .rad{position:relative;display:block}
 .rad input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}
@@ -318,7 +284,7 @@ body.nohint .hint,body.atend .hint,body.atend .legend,body.atend .about{opacity:
 .tag{font-size:11px;letter-spacing:.1em;padding:2px 9px;border-radius:999px;line-height:1.6}
 .tag.req{background:var(--coral);color:#fff}
 .tag.optn{border:1px solid rgba(255,255,255,.55);color:rgba(255,255,255,.9)}
-.fld input,.fld textarea{width:100%;min-height:54px;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.5);background:rgba(2,30,66,.32);color:#fff;font:16px/1.6 var(--gothic)}
+.fld input,.fld textarea{width:100%;min-height:54px;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.5);background:rgba(2,30,66,.32);color:#fff;font:16px/1.6 var(--font)}
 .fld textarea{min-height:130px;resize:vertical}
 .fld input:focus,.fld textarea:focus{outline:2px solid #fff;outline-offset:1px}
 .fld input::placeholder,.fld textarea::placeholder{color:rgba(255,255,255,.55)}
@@ -335,7 +301,7 @@ html.modal{overflow:hidden!important}
 .veil{position:relative;border-radius:var(--r-m);overflow:hidden;isolation:isolate}
 .veil>.stages,.veil>.rows{filter:blur(9px);-webkit-user-select:none;user-select:none;pointer-events:none}   /* 幕の準備が遅れても読めないように、中身そのものもぼかしておく */
 .veil-msg{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:24px;background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);border:1px solid rgba(255,255,255,.35);border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
-.veil-msg b{font:400 clamp(28px,6vw,44px)/1.2 var(--mincho);letter-spacing:.3em;padding-left:.3em}
+.veil-msg b{font:400 clamp(28px,6vw,44px)/1.2 var(--font);letter-spacing:.3em;padding-left:.3em}
 .veil-msg span{font-size:14px;letter-spacing:.08em}
 .shot.poster{width:100%;max-width:720px;aspect-ratio:210/297;margin:18px auto 0;border-radius:var(--r-m)}
 .shot.poster.wip img{filter:blur(10px);transform:scale(1.06)}
@@ -345,8 +311,8 @@ html.modal{overflow:hidden!important}
 .igi{position:relative;aspect-ratio:1;border-radius:var(--r-m);overflow:hidden;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);box-shadow:var(--sh1)}
 .igi img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 @media (hover:hover){.igc:hover .igi img{transform:scale(1.05)}}
-.igk{position:absolute;left:10px;top:10px;font:500 11px var(--num);letter-spacing:.14em;padding:3px 10px;border-radius:999px;background:rgba(2,30,66,.7);color:#fff}
-.igc time{display:block;margin-top:10px;font:300 17px var(--num);letter-spacing:.06em}
+.igk{position:absolute;left:10px;top:10px;font:500 11px var(--font);letter-spacing:.14em;padding:3px 10px;border-radius:999px;background:rgba(2,30,66,.7);color:#fff}
+.igc time{display:block;margin-top:10px;font:300 17px var(--font);letter-spacing:.06em}
 .igc p{margin:4px 0 0!important;font-size:14px!important;line-height:1.7!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .igc.sk .igi{animation:igp 1.4s ease-in-out infinite}
 @keyframes igp{50%{opacity:.5}}
@@ -355,12 +321,10 @@ html.modal{overflow:hidden!important}
 .maplink{margin:16px 0 0;line-height:1.9}
 .maplink .btn{margin-top:10px}
 .mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.8) brightness(.95)}
-.mapph p{max-width:none!important;text-align:center;font-weight:500}
-.mapph .btn{margin:14px 6px 0}
 
 /* おわり：山から川が流れ出す景色 */
 .fin{text-align:center;padding-block:clamp(90px,14vw,150px) 20px}
-.fin p{max-width:none;margin-inline:auto;font:700 clamp(26px,5.6vw,48px)/1.6 var(--mincho);color:#fff}
+.fin p{max-width:none;margin-inline:auto;font:700 clamp(26px,5.6vw,48px)/1.6 var(--font);color:#fff}
 .scene{position:relative;height:clamp(230px,36vw,400px);overflow:hidden}
 .scene svg{position:absolute;inset:0;width:100%;height:100%}
 .river-dots{stroke-dasharray:1 16;animation:flow2 5s linear infinite}
@@ -368,13 +332,8 @@ html.modal{overflow:hidden!important}
 .ifoot{position:relative;background:#021a38;padding-block:36px calc(40px + env(safe-area-inset-bottom,0px));text-align:center;color:#d6eef7;font-size:12.5px;line-height:2}
 .ifoot p{max-width:none;margin:0 auto;font-size:12.5px;color:#d6eef7}
 .ifoot a{color:#d6eef7}
-.ifoot button{margin-top:14px;font:500 12px var(--num);letter-spacing:.2em;padding:12px 24px;min-height:44px;border-radius:999px;cursor:pointer}
+.ifoot button{margin-top:14px;font:500 12px var(--font);letter-spacing:.2em;padding:12px 24px;min-height:44px;border-radius:999px;cursor:pointer}
 
-@media (min-width:860px){
-  .split{grid-template-columns:1.15fr minmax(260px,.85fr) auto;align-items:center;gap:56px}
-  .vt{writing-mode:vertical-rl}
-  .split2{grid-template-columns:minmax(240px,.8fr) 1.2fr;align-items:center;gap:56px}
-}
 @media (max-width:860px){
   .keys,.tiers,.steps{grid-template-columns:1fr}
   .keys{gap:26px}
@@ -391,7 +350,6 @@ html.modal{overflow:hidden!important}
   .mapbox{aspect-ratio:auto;min-height:300px}
   .btn{width:100%;margin-right:0}
   .tier .btn{width:auto}
-  .mapph .btn{width:100%;margin:12px 0 0}
   .apply .btn{width:100%}
   .dlg{max-width:none;margin:auto 0 0}
   .dbox{border-radius:28px 28px 0 0;max-height:94svh;padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
@@ -417,26 +375,26 @@ html.modal{overflow:hidden!important}
 @media (prefers-reduced-motion:reduce){
   .ch,.cta{animation-duration:.01s;animation-delay:0s}
   .panel,.endcap{transition-duration:.01s}
-  .bub,.mk .ring::before,.mk .ring::after{animation:none}
+  .mk .ring::before,.mk .ring::after{animation:none}
 }
 /* 固定ナビ（流行の型：ロゴ＋リンク＋右端に主役ボタン） */
 .gnav{position:sticky;top:0;z-index:7;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(16px,env(safe-area-inset-left,0px));background:rgba(4,40,86,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.14)}
 .gnav a{color:#fff;text-decoration:none}
 .gb{display:grid;line-height:1.3}
-.gb b{font:700 15px var(--mincho);letter-spacing:.06em}
-.gb small{font:500 9.5px var(--num);letter-spacing:.3em;color:#d6eef7}
-.gl{display:none;gap:28px;font:500 14px var(--gothic);letter-spacing:.08em}
+.gb b{font:700 15px var(--font);letter-spacing:.06em}
+.gb small{font:500 9.5px var(--font);letter-spacing:.3em;color:#d6eef7}
+.gl{display:none;gap:28px;font:500 14px var(--font);letter-spacing:.08em}
 .gl a{opacity:.9;padding:10px 0;border-bottom:2px solid transparent}
 .gl a:hover{border-color:#fff;opacity:1}
 .gcta{margin:0!important;min-height:44px!important;padding:.5em 1.3em!important;font-size:14px!important;width:auto!important}
-@media (min-width:860px){.gl{display:flex}.chips{display:none!important}}
+@media (min-width:860px){.gl{display:flex}}
 /* 重要情報は面（ベントー）で見せる */
 .key{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-top:3px solid #fff;border-radius:20px;padding:22px 22px 24px}
 .keys{gap:14px!important}
 .tier{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)!important;border-radius:20px;padding:26px 24px!important}
 .tiers{gap:14px;border-top:0!important}
 .tabs{display:grid;grid-template-columns:1fr 1fr;margin-top:32px;border-bottom:1px solid rgba(255,255,255,.5)}
-.tabs button{appearance:none;font:700 16px var(--gothic);letter-spacing:.06em;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.35);border-bottom:0;border-radius:var(--r-s) var(--r-s) 0 0;min-height:56px;cursor:pointer;transition:background .2s,color .2s}
+.tabs button{appearance:none;font:700 16px var(--font);letter-spacing:.06em;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.35);border-bottom:0;border-radius:var(--r-s) var(--r-s) 0 0;min-height:56px;cursor:pointer;transition:background .2s,color .2s}
 .tabs button+button{border-left:0}
 .tabs button[aria-selected=true]{background:#fff;color:#083d74;border-color:#fff}
 .tabs button:focus-visible{outline:3px solid var(--foam);outline-offset:-3px}
@@ -471,15 +429,15 @@ html.modal{overflow:hidden!important}
 /* お知らせ：日付つきの一覧 */
 .news{list-style:none;margin:0;padding:0;border-top:3px solid #fff}
 .news li{display:grid;grid-template-columns:auto auto 1fr;gap:6px 18px;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.3)}
-.news time{font:300 22px var(--num);letter-spacing:.06em}
-.news .nt{font:500 11px var(--num);letter-spacing:.2em;padding:3px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.6)}
+.news time{font:300 22px var(--font);letter-spacing:.06em}
+.news .nt{font:500 11px var(--font);letter-spacing:.2em;padding:3px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.6)}
 .news p{font-size:15.5px!important;max-width:none!important}
 @media (max-width:600px){.news li{grid-template-columns:auto 1fr}.news p{grid-column:1/-1}}
 /* アクセス：タップで開くカード */
 .accs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;align-items:start}
 .acc{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:20px;overflow:hidden;transition:background .3s}
 .acc[open]{background:rgba(255,255,255,.16)}
-.acc summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;padding:20px 22px;min-height:68px;font:700 17px var(--mincho);-webkit-tap-highlight-color:transparent}
+.acc summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;padding:20px 22px;min-height:68px;font:700 17px var(--font);-webkit-tap-highlight-color:transparent}
 .acc summary::-webkit-details-marker{display:none}
 .acc summary i{flex:none;position:relative;width:26px;height:26px;border-radius:50%;border:1px solid #fff}
 .acc summary i::before,.acc summary i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:#fff;translate:-50% -50%;transition:rotate .35s}
@@ -503,11 +461,10 @@ html.modal{overflow:hidden!important}
 .isec .lede{font-size:clamp(22px,3.4vw + 8px,36px);line-height:1.75;margin-bottom:34px}
 .key,.tier,.acc{border:0!important;background:rgba(255,255,255,.07)}
 .key{border-top:0!important}
-.stats,.stages,.news,.apply,.rows{border-color:rgba(255,255,255,.18)!important}
+.stages,.news,.apply,.rows{border-color:rgba(255,255,255,.18)!important}
 .keys{margin-top:clamp(56px,9vw,100px)}
-.chips{margin-top:60px}
 .stmt{min-height:100svh;display:grid;place-items:center;padding:0 max(24px,env(safe-area-inset-left,0px));text-align:center}
-.stmt .st{margin:0;font-family:var(--mincho);font-weight:700;font-size:clamp(28px,6.4vw,68px);line-height:1.7;letter-spacing:.08em;text-wrap:balance;max-width:none!important}
+.stmt .st{margin:0;font-family:var(--font);font-weight:700;font-size:clamp(28px,6.4vw,68px);line-height:1.7;letter-spacing:.08em;text-wrap:balance;max-width:none!important}
 .ln{display:block;opacity:0;transform:translateY(30px);filter:blur(12px);transition:opacity 1.3s,transform 1.3s cubic-bezier(.2,.7,.2,1),filter 1.3s;transition-delay:calc(var(--i,0)*.45s)}
 .ln.in{opacity:1;transform:none;filter:none}
 @media (prefers-reduced-motion:reduce){.ln{opacity:1;transform:none;filter:none;transition:none}.bgfx{transition:none}}
@@ -518,9 +475,9 @@ html.modal{overflow:hidden!important}
 /* 数字の画面（2007→2027 が一気に数え上がる） */
 .numsec{min-height:90svh;display:grid;place-items:center;text-align:center;padding:60px 0}
 .numsec p{max-width:none!important;margin:0}
-.numsec .nl{font:500 13px var(--num);letter-spacing:.5em;color:#d6eef7}
-.bignum{font:200 clamp(110px,34vw,340px)/1 var(--num);letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 70px rgba(255,255,255,.3);margin:8px 0 6px!important}
-.numsec .nsub{font:300 clamp(14px,2.6vw,20px) var(--num);letter-spacing:.3em;color:#d6eef7}
+.numsec .nl{font:500 13px var(--font);letter-spacing:.5em;color:#d6eef7}
+.bignum{font:300 clamp(110px,34vw,340px)/1 var(--font);letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 70px rgba(255,255,255,.3);margin:8px 0 6px!important}
+.numsec .nsub{font:300 clamp(14px,2.6vw,20px) var(--font);letter-spacing:.3em;color:#d6eef7}
 /* 写真は、スクロールで少しずつ大きくなる */
 .shot.big img{will-change:transform;transform:scale(1.16)}
 /* 一覧の行は、触れると色が変わる */
@@ -530,8 +487,7 @@ html.modal{overflow:hidden!important}
 
 /* Adobe Fonts：見出し＝貂明朝（太字にせず細いまま）、小さな見出し＝リュウミン、本文・ボタン＝筑紫A丸ゴシック */
 html{font-synthesis:none}
-.tier h3,.stages h3,.apply h3,.acc summary,.key b,.dbox h2,.gb b,.panel h2,.news p,.endcap .e4{font-family:var(--mincho-s)}
-.btn,.endbtn,.chip,.nav button,.ifoot button,.about,.dclose{font-family:var(--gothic)}
+.btn,.nav button,.ifoot button,.about,.dclose{font-family:var(--font)}
 
 /* 最初の画面：参考のように「細い・軽い・余白」の三段（小・大・小） */
 .intro-text{text-shadow:0 1px 16px rgba(10,10,60,.35);gap:1.1em}
@@ -542,20 +498,10 @@ html{font-synthesis:none}
 
 /* 2027 の丸は「詳細を見る」ボタン */
 .mk.big .core{display:none}
-.mk .rt{display:none;position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:500 12px/1.45 var(--gothic);letter-spacing:.08em;color:#fff;pointer-events:none;text-shadow:0 1px 6px rgba(80,0,30,.5)}
 
 /* 到着したら、2027 の丸が Liquid Glass のボタン「詳しく」に変わる */
 .mk.big .core{display:block}
 .mk .ring{transition:transform .3s,background .3s,opacity .7s}
-.mk .goBtn{position:absolute;left:calc(var(--R)*var(--k)*-1);top:calc(var(--R)*var(--k)*-1);width:calc(var(--R)*var(--k)*2);height:calc(var(--R)*var(--k)*2);
-  border-radius:50%;padding:0;margin:0;display:grid;place-items:center;align-content:center;text-align:center;
-  font:700 15px/1.35 var(--gothic);letter-spacing:.1em;min-height:0;opacity:0;pointer-events:none;scale:.8;
-  transition:opacity .9s ease .3s,scale .9s cubic-bezier(.34,1.56,.64,1) .3s,transform .55s cubic-bezier(.34,1.7,.5,1),box-shadow .45s}
-.mk .goBtn span{font-size:14px;display:block;animation:nudge 1.8s ease-in-out infinite}
-@keyframes nudge{50%{translate:0 4px}}
-body.atend .mk .goBtn{opacity:1;pointer-events:auto;scale:1}
-body.atend .mk.big .ring{opacity:0;pointer-events:none}
-@media (prefers-reduced-motion:reduce){.mk .goBtn span{animation:none}}
 
 /* ===== 年表の最後の画面：構図を整える ===== */
 .endglow{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 2.4s ease;
@@ -565,20 +511,17 @@ body.atend .head .brand{opacity:0;transition:opacity .8s}
 .endcap{left:0;right:0;top:calc(15% + env(safe-area-inset-top,0px));justify-items:center;text-align:center;gap:0;padding-bottom:96px}
 .endcap .e1{display:flex;align-items:center;gap:16px;font-size:12px;letter-spacing:.5em;color:#ffb3c0;margin:0 0 26px}
 .endcap .e1::before,.endcap .e1::after{content:"";width:34px;height:1px;background:rgba(255,179,192,.6)}
-.endcap .e2{font-family:var(--mincho);font-weight:400;font-size:clamp(38px,11vw,82px);line-height:1.5;letter-spacing:.16em;padding-left:.16em;text-shadow:0 0 40px rgba(161,211,227,.35)}
+.endcap .e2{font-family:var(--font);font-weight:400;font-size:clamp(38px,11vw,82px);line-height:1.5;letter-spacing:.16em;padding-left:.16em;text-shadow:0 0 40px rgba(161,211,227,.35)}
 .endcap::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:78px;background:linear-gradient(rgba(255,255,255,.7),transparent)}
 @media (max-width:700px){.endcap{left:0;right:0;top:calc(14% + env(safe-area-inset-top,0px))}}
 
 /* 仮の文章の印：文字は白のまま（読みやすく）、下にピンクの点線だけ。本物の文章に直したら class="ph" を消す */
 .ph{color:inherit!important;background:none!important;border-bottom:2px dotted #ff7d95;padding:0 0 1px}
 
-.mk .goBtn{text-indent:.1em}
-.mk .goBtn span{letter-spacing:0;text-indent:0;margin-top:2px}
 
 /* ===== 細部の整え直し：決まりごと =====
    角の丸み＝3種類（12／20／丸薬）　影＝2種類　余白＝8pxの倍数　効果＝泡と光の筋は、下のページから外す */
 :root{--r-s:12px;--r-m:20px;--r-p:999px;--sh1:0 6px 18px -6px rgba(0,22,64,.3);--sh2:0 24px 60px -16px rgba(0,22,64,.45)}
-#info .bubs,#info .rays{display:none}
 /* 角の丸み */
 .shot,.shot.soft,.shot.big,.mapbox,.dbox,.acc,.key,.tier{border-radius:var(--r-m)}
 .fld input,.fld textarea,.status,.rad span{border-radius:var(--r-s)}
@@ -598,7 +541,6 @@ body.atend .head .brand{opacity:0;transition:opacity .8s}
 .acc p{padding:0 24px 24px!important}
 .key{padding:24px}
 .tier{padding:32px 24px!important}
-.stat{padding:24px 8px}
 .stages li{padding:24px 0}
 .apply{padding:32px 0;margin-top:48px}
 .fld{margin-top:16px}
@@ -648,16 +590,15 @@ body.atend .head .brand{opacity:0;transition:opacity .8s}
 }
 
 /* コースのカード：個人1つ＋企業4つ */
-.tier .grp{font:500 12px var(--num)!important;letter-spacing:.3em;color:#ffd0d8!important;margin:0!important}
+.tier .grp{font:500 12px var(--font)!important;letter-spacing:.3em;color:#ffd0d8!important;margin:0!important}
 .tier .perk{margin-top:auto!important}
 @media (min-width:861px){.tiers{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
-#gfFrame{display:block;width:100%;height:min(72svh,760px);border:0;border-radius:var(--r-s);background:#fff;margin-top:24px}
 .fnote a{color:#fff}
 
 /* フォームの選択肢：ガラスをやめて、くっきり選べるカードにする。選ぶと白く反転し、チェックが付きます */
 .opts.two{grid-template-columns:1fr 1fr}
 .rad[hidden],.fgrp[hidden]{display:none}
-.fld select{width:100%;min-height:54px;padding:0 14px;border-radius:var(--r-s);border:1px solid rgba(255,255,255,.5);background:rgba(2,30,66,.32);color:#fff;font:16px var(--gothic)}
+.fld select{width:100%;min-height:54px;padding:0 14px;border-radius:var(--r-s);border:1px solid rgba(255,255,255,.5);background:rgba(2,30,66,.32);color:#fff;font:16px var(--font)}
 .fld select:focus{outline:2px solid #fff;outline-offset:1px}
 .fld select option{color:#083d74;background:#fff}
 .zipmsg{display:block;margin-top:8px}
@@ -673,7 +614,7 @@ body.atend .head .brand{opacity:0;transition:opacity .8s}
 .thanks[hidden]{display:none}
 .thanks .tick{width:76px;height:76px;border-radius:50%;background:var(--coral);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,10,40,.35)}
 .thanks svg{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.thanks h3{margin:0;font:700 clamp(20px,3.4vw,24px)/1.5 var(--mincho)}
+.thanks h3{margin:0;font:700 clamp(20px,3.4vw,24px)/1.5 var(--font)}
 .thanks p{margin:0;line-height:1.9;max-width:26em}
 .thanks .btn{margin-top:10px;min-width:200px}
 .dbox .rad span{position:relative;min-height:58px;padding:14px 18px 14px 58px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.07);box-shadow:none;text-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font-weight:500;transform:none;transition:background .2s,border-color .2s,color .2s}
@@ -691,12 +632,12 @@ body.atend .head .brand{opacity:0;transition:opacity .8s}
 /* .bgfx（不透明の背景、z-index:-1）より後ろに書く：同じ -1 なら、あとに書いた方が上に重なる */
 #fogwrap{position:absolute;inset:0;z-index:-1;clip-path:inset(0);pointer-events:none}
 #fog{position:fixed;inset:0;opacity:0;transition:opacity 1.4s ease}
-#fog.on{opacity:var(--fog-a,.42)}
+#fog.on{opacity:var(--fog-a,.45)}
 #fog canvas{display:block;width:100%!important;height:100%!important}
 @media (prefers-reduced-motion:reduce){#fogwrap{display:none}}
 /* ===== ボタンは全部「白」：ボタンの見た目はここだけで決まります =====
    色を変えたいときは、下の #fff（白）と #083d74（文字の紺）を書き換えてください */
-.snd,.ap,.about,.endbtn,.close,.nav button,.btn,.chip,.ifoot button,.dclose,.tabs button{
+.snd,.about,.close,.nav button,.btn,.ifoot button,.dclose,.tabs button{
   background:#fff;color:#083d74;            /* 白地に紺の文字 */
   border:0;text-shadow:none;font-weight:700;
   -webkit-backdrop-filter:none;backdrop-filter:none;
@@ -704,16 +645,16 @@ body.atend .head .brand{opacity:0;transition:opacity .8s}
   transition:background-color .2s,transform .2s}
 /* 触れたとき：ほんの少し青みがかる。押したときは少し縮む */
 @media (hover:hover){
-  .snd:hover,.about:hover,.endbtn:hover,.close:hover,.nav button:not([disabled]):hover,
-  .btn:hover,.chip:hover,.ifoot button:hover,.dclose:hover{background:#eef7fb}
+  .snd:hover,.about:hover,.close:hover,.nav button:not([disabled]):hover,
+  .btn:hover,.ifoot button:hover,.dclose:hover{background:#eef7fb}
 }
-.snd:active,.about:active,.endbtn:active,.close:active,.nav button:active,
-.btn:active,.chip:active,.ifoot button:active,.dclose:active{transform:scale(.97)}
+.snd:active,.about:active,.close:active,.nav button:active,
+.btn:active,.ifoot button:active,.dclose:active{transform:scale(.97)}
 .nav button[disabled]{opacity:.4;box-shadow:none}
 /* 音のボタンのアイコンは、白地の上で見えるよう紺にする */
 .snd svg{stroke:#083d74}
 /* 協賛・申し込みの主役ボタンだけ若草色。全部白にしたいなら、この1行を消します */
-.btn.solid,.endbtn{background:var(--kelp)}
+.btn.solid{background:var(--kelp)}
 .btn.plain.plain{background:#fff}
 /* 切り替え（個人／企業）：選ばれている方を紺に反転 */
 .tabs button{box-shadow:none;background:rgba(255,255,255,.92)}
@@ -723,14 +664,27 @@ body.atend .head .brand{opacity:0;transition:opacity .8s}
 .dbox .rad input:checked+span{background:var(--kelp);border-color:#083d74;color:#083d74}
 .dbox .rad input:checked+span::before{border-color:#083d74;background-color:#083d74}
 /* キーボード操作の目印 */
-.snd:focus-visible,.btn:focus-visible,.chip:focus-visible,.tabs button:focus-visible{outline:3px solid var(--foam);outline-offset:3px}
+.snd:focus-visible,.btn:focus-visible,.tabs button:focus-visible{outline:3px solid var(--foam);outline-offset:3px}
+/* ===== 個人／企業のタブ：選ばれている方がひと目で分かるように =====
+   選ばれている＝白地＋紺の文字＋チェック＋若草色の下線 ／ 選ばれていない＝暗い半透明＋白い文字 */
+.tabs{gap:8px;border-bottom:0}
+.tabs button,.tabs button+button{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:1.5px solid transparent;border-radius:var(--r-s);transition:background-color .2s,color .2s}
+.tabs button[aria-selected=false]{background:rgba(2,30,66,.5);color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.55);box-shadow:none}
+.tabs button[aria-selected=true]{background:#fff;color:#083d74;border-color:#fff;box-shadow:inset 0 -5px 0 var(--kelp),0 2px 10px rgba(0,22,64,.25)}
+.tabs button[aria-selected=true]::before{content:"✓";font-weight:900}
+@media (hover:hover){.tabs button[aria-selected=false]:hover{background:rgba(2,30,66,.7);color:#fff}}
+/* ===== 読み込みのカクつき対策 ===== */
+/* 最初の窓：マスクの描き直しを軽くするため、1/3の大きさで描いて3倍に拡大する（ふちは約1.5pxやわらかくなるだけ） */
+#iris{inset:auto;left:0;top:0;width:33.5%;height:33.5%;transform-origin:0 0;transform:scale(2.99);will-change:transform}
+#irisRing{border-width:.5px;box-shadow:none;contain:layout paint}
+/* 導入の文字：ぼかし（フィルター）をやめて、少し下から浮かぶだけにする。フォントが来るまで待つ */
+.ch{filter:none;transform:translateY(.4em)}
+@keyframes chin{to{opacity:1;transform:none}}
+.ch{animation-play-state:paused}
+html.fr .ch{animation-play-state:running}
+/* 文字の読みやすさ：雲の明るい所に重なっても読めるよう、ごく薄い影を足す */
+.isec p,.isec h2,.isec h3,.key,.rows dd,.rows dt,.news p,.acc summary{text-shadow:0 1px 14px rgba(2,28,62,.55)}
 </style>
-<script>
-  (function(d) {
-    var config = { kitId: 'ahd7ucz', scriptTimeout: 3000, async: true },
-    h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
-  })(document);
-</script>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -746,7 +700,6 @@ body.atend .head .brand{opacity:0;transition:opacity .8s}
     <div><span>木曽青峰高校吹奏楽部</span><small>20TH ANNIVERSARY CONCERT</small></div>
   </div>
   <div class="ctl">
-  <button class="ap" id="ap" type="button" data-s="pause" aria-label="自動再生を止める"><svg class="i-pause" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-replay" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg></button>
   <button class="snd muted" id="snd" aria-label="サウンドを切り替え" aria-pressed="false">
     <svg class="on" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
     <svg class="off" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
@@ -757,7 +710,7 @@ body.atend .head .brand{opacity:0;transition:opacity .8s}
 <div id="iris" aria-hidden="true"><i id="irisRing"></i></div>
 <section id="intro" role="button" tabindex="0" aria-label="クリックして20年のあゆみを見る">
   <div class="intro-text" id="introText">
-    <h1 class="l1">木曽青峰高校20周年記念定期演奏会</h1>
+    <h1 class="l1">木曽青峰高校20周年記念演奏会</h1>
     <p class="l2">Twenty years, one sound.</p>
     <p class="l3">2027年7月25日（日）　木曽文化公園文化ホール</p>
   </div>
@@ -787,7 +740,7 @@ body.atend .head .brand{opacity:0;transition:opacity .8s}
 
 <div class="endcap" id="endcap">
   <p class="e1">20TH ANNIVERSARY CONCERT</p>
-  <h2 class="e2">20周年記念<br>定期演奏会</h2>
+  <h2 class="e2">20周年記念<br>演奏会</h2>
 </div>
 
 <div class="stage" aria-hidden="true"></div>
@@ -800,26 +753,20 @@ body.atend .head .brand{opacity:0;transition:opacity .8s}
   </nav>
   <div class="bgfx" id="bgfx" aria-hidden="true"></div>
   <div id="fogwrap" aria-hidden="true"><div id="fog"></div></div>
-  <div class="rays" aria-hidden="true"></div>
-  <div class="bubs" aria-hidden="true">
-    <i class="bub" style="left:-70px;top:3%;width:210px;height:210px"></i>
-    <i class="bub" style="right:-40px;top:14%;width:150px;height:150px;animation-delay:-3s"></i>
-    <i class="bub" style="right:-50px;top:80%;width:170px;height:170px;animation-delay:-4s"></i>
-  </div>
 
   <!-- 開催のご案内 -->
   <section class="isec" id="i-info"><div class="iw">
     <div class="ticket" data-rv>
       <p class="e1">20TH ANNIVERSARY CONCERT</p>
-      <h2 class="lh">木曽青峰高校<br>20周年記念定期演奏会</h2>
+      <h2 class="lh">木曽青峰高校<br>20周年記念演奏会</h2>
       <div class="dateblock"><i class="rp"></i><i class="rp"></i><i class="rp"></i><p class="big">7.25</p><p class="sun">2027 · SUNDAY</p></div>
       <div class="keys">
-        <div class="key"><span class="k">WHEN　日時</span><b>2027年7月25日（日）</b><em>開場・開演は未定です。決まり次第、このページでお知らせします。</em></div>
+        <div class="key"><span class="k">WHEN　日時</span><b>2027年7月25日（日）</b><em>開場・開演の時刻は未定です。</em></div>
         <div class="key"><span class="k">WHERE　会場</span><b>木曽文化公園<br>文化ホール</b><em>〒399-6101 長野県木曽郡木曽町日義4898-37</em></div>
         <div class="key"><span class="k">ADMISSION　入場</span><b>無料</b><em>整理券：<span class="ph">不要（先着順・自由席）</span></em></div>
       </div>
       <h3 class="mini" style="margin-top:56px">POSTER　ポスター</h3>
-      <figure class="shot poster wip" data-label="【画像】ポスター（photos/poster.jpg）"><img src="photos/poster.jpg" alt="木曽青峰高校20周年記念定期演奏会のポスター" loading="lazy"><div class="veil-msg" role="note"><b>準備中</b><span>ポスターは、完成したらここに掲載します</span></div></figure>
+      <figure class="shot poster wip" data-label="【画像】ポスター（photos/poster.jpg）"><img src="photos/poster.jpg" alt="木曽青峰高校20周年記念演奏会のポスター" loading="lazy"><div class="veil-msg" role="note"><b>準備中</b></div></figure>
       <div class="actions"><a class="btn" href="#i-access">アクセスを見る</a><a class="btn solid" href="#i-sponsor">ご協賛のお願い</a></div>
     </div>
   </div></section>
@@ -854,9 +801,9 @@ body.atend .head .brand{opacity:0;transition:opacity .8s}
     <header class="shead" data-rv><span class="no">02</span><div><span class="en">PROGRAM</span><h2 class="sh">プログラム</h2></div></header>
     <div class="veil">
     <ol class="stages">
-      <li><span class="no">01</span><div><h3><span class="ph">第1部　クラシック・ステージ</span></h3><p><span class="ph">曲目は決まり次第お知らせします</span></p></div></li>
-      <li><span class="no">02</span><div><h3><span class="ph">第2部　ポップス・ステージ</span></h3><p><span class="ph">曲目は決まり次第お知らせします</span></p></div></li>
-      <li><span class="no">03</span><div><h3><span class="ph">第3部　20周年記念ステージ</span></h3><p><span class="ph">曲目は決まり次第お知らせします</span></p></div></li>
+      <li><span class="no">01</span><div><h3><span class="ph">第1部　クラシック・ステージ</span></h3></div></li>
+      <li><span class="no">02</span><div><h3><span class="ph">第2部　ポップス・ステージ</span></h3></div></li>
+      <li><span class="no">03</span><div><h3><span class="ph">第3部　20周年記念ステージ</span></h3></div></li>
     </ol>
     <dl class="rows plain"><div><dt>見どころ・ゲスト</dt><dd><span class="ph">歴代の卒業生との合同演奏を予定しています</span></dd></div></dl>
     <div class="veil-msg" role="note"><b>未定</b><span>曲目やゲストは、決まり次第お知らせします</span></div>
@@ -881,7 +828,7 @@ body.atend .head .brand{opacity:0;transition:opacity .8s}
   <section class="isec alt" id="i-news"><div class="iw">
     <header class="shead" data-rv><span class="no">04</span><div><span class="en">NEWS</span><h2 class="sh">お知らせ</h2></div></header>
     <ul class="news" data-rv>
-      <li><time>2026.10.19</time><span class="nt">公開</span><p><span class="ph">20周年記念定期演奏会の特設ページを公開しました。</span></p></li>
+      <li><time>2026.10.19</time><span class="nt">公開</span><p><span class="ph">20周年記念演奏会の特設ページを公開しました。</span></p></li>
     </ul>
   </div></section>
 
@@ -889,12 +836,12 @@ body.atend .head .brand{opacity:0;transition:opacity .8s}
   <section class="isec" id="i-sponsor"><div class="iw">
     <header class="shead" data-rv><span class="no">05</span><div><span class="en">SPONSORS</span><h2 class="sh">ご協賛のお願い</h2></div></header>
     <p class="lede" data-rv>20周年を、地域の皆さまとともに迎えたいと考えています。</p>
-    <p data-rv>演奏会の運営や記念の企画には、多くの準備が必要です。そこで、趣旨にご賛同いただける企業・団体・個人の皆さまに、ご協賛をお願いしております。</p>
+    <p data-rv>趣旨にご賛同いただける企業・団体・個人の皆さまに、ご協賛をお願いしております。</p>
     <p data-rv>いただいたご支援は、<span class="ph">会場費・記念プログラムの作成費など</span>に大切に使わせていただきます。</p>
     <!-- 手順は案です。実際の流れに合わせて書き換えてください -->
     <p class="youkou" data-rv><a class="btn solid" href="/2027/files/youkou.pdf" target="_blank" rel="noopener">募集要項（PDF）を見る</a></p>
     <ol class="steps" data-rv>
-      <li><b>STEP 01</b>フォームに入力します（約2分）。</li>
+      <li><b>STEP 01</b>フォームに入力します。</li>
       <li><b>STEP 02</b>内容を確認し、部の担当者からご連絡します。</li>
       <li><b>STEP 03</b>お支払いなどの手続きは、ご連絡の際にご案内します。</li>
     </ol>
@@ -907,7 +854,7 @@ body.atend .head .brand{opacity:0;transition:opacity .8s}
       <div><dt>企業・団体の方</dt><dd>ご選択の広告枠で、広告を<span class="ph">パンフレット</span>に掲載します。お名前も、エンドロールに掲載します。</dd></div>
     </dl>
     <div class="apply" data-rv>
-      <div><h3>ご協賛のお申し込み</h3><p>入力は約2分です。</p></div>
+      <div><h3>ご協賛のお申し込み</h3></div>
       <button type="button" class="btn solid" id="openForm">お申し込みフォームを開く</button>
     </div>
   </div></section>
@@ -955,8 +902,6 @@ body.atend .head .brand{opacity:0;transition:opacity .8s}
   <div class="dbox">
     <p class="dsub">SPONSORS</p>
     <h2 id="dlgT">ご協賛のお申し込み</h2>
-    <p class="hint2" id="dlgHint">約2分で入力できます。送信は、Googleフォームを介して行われます。</p>
-    <div id="gfWrap" hidden><iframe id="gfFrame" title="協賛お申し込みフォーム" loading="lazy"></iframe><p class="fnote"><a id="gfOpen" target="_blank" rel="noopener">うまく表示されない場合は、こちらで開いてください</a></p></div>
     <form id="sponsor-form" novalidate>
       <!-- name="entry.数字" は Googleフォームの質問ID（そのまま送信されます） -->
       <fieldset class="fset"><legend><b>01</b>お申し込みの種別 <span class="tag req">必須</span></legend>
@@ -1008,9 +953,8 @@ body.atend .head .brand{opacity:0;transition:opacity .8s}
       </fieldset>
       <div class="hp" aria-hidden="true"><label>Webサイト<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <button class="btn solid submit" type="submit" id="fsubmit">この内容で申し込む</button>
-      <p class="fnote">このフォームは、Googleフォームを介して送信されます。いただいた情報は、ご協賛のご連絡にのみ使います。</p>
+      <p class="fnote">いただいた情報は、ご協賛のご連絡にのみ使います。</p>
       <div class="status" id="fstatus" role="status" aria-live="polite" hidden></div>
-      <noscript><p class="fnote"><span class="ph">お問い合わせ：0264-00-0000（仮）</span></p></noscript>
     </form>
     <!-- 送信が終わったら、フォームのかわりにこれを表示します -->
     <div class="thanks" id="thanks" role="status" hidden>
@@ -1068,10 +1012,14 @@ const N=EVENTS.length;
 /* ---------- intro letters ---------- */
 (()=>{let n=0;document.querySelectorAll("#introText p,#introText h1").forEach(p=>{const t=p.textContent;p.textContent="";
   [...t].forEach(c=>{const s=document.createElement("span");s.className="ch";s.textContent=c;s.style.setProperty("--d",(500+n*30+Math.random()*150)|0);n++;p.appendChild(s)})})})();
-if(root.classList.contains("g")){try{
-  G.fromTo(".ch",{opacity:0,filter:"blur(10px)"},{opacity:1,filter:"blur(0px)",duration:1.1,ease:"power2.out",stagger:.03,delay:.5});
-  G.fromTo(".cta",{opacity:0},{opacity:1,duration:1.2,delay:3.2});
-}catch(e){root.classList.remove("g")}}
+/* 文字の動きは、いちど画面を描いて、フォントが届いてから始める（途中でフォントが入れ替わる「カクッ」を防ぐ。最長1.2秒で見切る） */
+(()=>{const go=()=>{
+  if(root.classList.contains("g")){try{
+    G.fromTo(".ch",{opacity:0,y:10},{opacity:1,y:0,duration:1.1,ease:"power2.out",stagger:.03,delay:.2});
+    G.fromTo(".cta",{opacity:0},{opacity:1,duration:1.2,delay:2.6});
+  }catch(e){root.classList.remove("g");root.classList.add("fr")}}
+  else root.classList.add("fr")};
+  requestAnimationFrame(()=>requestAnimationFrame(()=>Promise.race([document.fonts?document.fonts.ready:0,new Promise(r=>setTimeout(r,1200))]).then(go,go)))})();
 
 /* ---------- state ---------- */
 let W=0,H=0,DPR=1;
@@ -1224,7 +1172,6 @@ function initGL(){
   for(let i=0;i<nb;i++){const big=i===0,r=big?rnd(34,64):rnd(9,30),s=big?rnd(.3,.6):rnd(.5,1.3),x=Math.random(),y=Math.random(),par=rnd(.3,.9),ph=Math.random()*6;
     for(let v=0;v<6;v++){const o=i*6+v;bq.set([x,y,r,s],o*4);bp.set([par,ph],o*2);bc.set(corners[v],o*2)}}
   M.bub=mesh(P.bub,{aQ:[bq,4],aP:[bp,2],aC:[bc,2]},nb*6,gl.TRIANGLES,"alpha");
-  buildRibbon();
 }
 function buildRibbon(){
   free(M.rib);free(M.glow);
@@ -1245,15 +1192,16 @@ async function buildIntro(){
   if(!gl)return;
   const tok=++introTok;
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));   // まず画面を一度描いてから、重い計算をはじめる
-  try{await Promise.race([document.fonts.load("800 200px Jost"),new Promise(r=>setTimeout(r,900))])}catch(e){}   // フォントが遅くても、900msで先へ進む
+  try{await Promise.race([document.fonts.load("700 200px \"fot-tsukuardgothic-std\""),new Promise(r=>setTimeout(r,900))])}catch(e){}   // フォントが遅くても、900msで先へ進む
   if(tok!==introTok)return;
-  const sc=W*H>1300000?.5:1,w=Math.round(W*sc),h=Math.round(H*sc);   // 大きい画面では、半分の解像度で形を作る（初回の引っかかりを減らす）
+  const sc=Math.min(1,Math.sqrt(420000/(W*H))),w=Math.round(W*sc),h=Math.round(H*sc);   // 大きい画面では、半分の解像度で形を作る（初回の引っかかりを減らす）
   const oc=document.createElement("canvas");oc.width=w;oc.height=h;const o=oc.getContext("2d",{willReadFrequently:true});
   const fs=Math.min(h*.86,w*.74);
-  o.fillStyle="#fff";o.font=`800 ${fs}px Jost, "Zen Maru Gothic", sans-serif`;o.textAlign="center";o.textBaseline="middle";o.fillText("20",w/2,h*.5);
+  o.fillStyle="#fff";o.font=`700 ${fs}px "fot-tsukuardgothic-std", sans-serif`;o.textAlign="center";o.textBaseline="middle";o.fillText("20",w/2,h*.5);
   const d=o.getImageData(0,0,w,h).data,m=new Float32Array(w*h);
   for(let i=0;i<m.length;i++)m[i]=d[i*4+3]/255;
-  const r=Math.max(4,Math.round(fs*.055)),hg=box(box(box(m,w,h,r),w,h,r),w,h,r);   // 高さ（ふくらみ）
+  await new Promise(z=>setTimeout(z,0));if(tok!==introTok)return;   // 計算を途中で一度手放して、画面の動きを止めない
+  const r=Math.max(4,Math.round(fs*.055)),Y=()=>new Promise(z=>setTimeout(z,0));let hg=box(m,w,h,r);await Y();hg=box(hg,w,h,r);await Y();hg=box(hg,w,h,r);await Y();if(tok!==introTok)return;   // 高さ（ふくらみ）
   const target=coarse?36000:48000,step=Math.max(2,Math.round(Math.sqrt((w*h*.2)/target)));
   const xs=[],ys=[],hv=[],lv=[];let y0=1e9,y1=-1e9;const K=r*1.7;
   for(let y=step;y<h-step;y+=step)for(let x=step;x<w-step;x+=step){const i=y*w+x;
@@ -1291,7 +1239,7 @@ function size(light){
 
 /* ---------- year rings (DOM) ---------- */
 function subLabel(ev){
-  if(ev.concert)return"7.25　定期演奏会";
+  if(ev.concert)return"7.25　記念演奏会";
   if(ev.start)return"木曽青峰として始動";
   if(!ev.r)return"";
   const r=ev.r[ev.r.length-1];return r[0].replace("中南信","")+" "+r[1].split("・")[0];
@@ -1300,9 +1248,8 @@ const mksEl=$("#mks");
 const MK=EVENTS.map((ev,i)=>{
   const d=document.createElement("div");
   d.className="mk"+(ev.concert?" big g":ev.lv===3?" g":ev.lv===2?" s":"");
-  d.innerHTML=`<i class="stem"></i><button class="ring" type="button" aria-label="${ev.y}年の${ev.concert?"演奏会情報":"記録"}を開く"><span class="core"></span></button>${ev.concert?'<button class="chip goBtn" type="button" aria-label="開催のご案内を詳しく見る" tabindex="-1">詳しく<br><span aria-hidden="true">↓</span></button>':""}<div class="lb"><b>${ev.y}</b><em>${subLabel(ev)}</em></div>`;
+  d.innerHTML=`<i class="stem"></i><button class="ring" type="button" aria-label="${ev.y}年の${ev.concert?"演奏会情報":"記録"}を開く"><span class="core"></span></button><div class="lb"><b>${ev.y}</b><em>${subLabel(ev)}</em></div>`;
   d.querySelector(".ring").addEventListener("click",()=>{if(moved>6)return;openPanel(i)});
-  const gb=d.querySelector(".goBtn");if(gb)gb.addEventListener("click",()=>{if(moved>6)return;goInfo()});
   mksEl.appendChild(d);return {el:d,vis:false,n:-1};
 });
 function updMarkers(){
@@ -1319,7 +1266,7 @@ function updMarkers(){
 }
 
 /* ---------- navigation ---------- */
-const inUI=t=>t&&t.closest&&t.closest(".panel,.snd,.about,.endbtn,#info,.head");
+const inUI=t=>t&&t.closest&&t.closest(".panel,.snd,.about,#info,.head");
 function setTarget(v){S.target=clamp(v)}
 function goTo(i){setTarget(mx(i)-W*.32)}
 addEventListener("pointerdown",e=>{
@@ -1367,7 +1314,7 @@ function markSel(){MK.forEach((m,j)=>m.el.classList.toggle("sel",j===openIdx))}
 function openPanel(i){
   openIdx=i;const ev=EVENTS[i];let rows=[],desc="",title="";
   $("#py").textContent=ev.y;$("#py").classList.toggle("gold",ev.lv===3||!!ev.concert);
-  if(ev.concert){$("#ptag").textContent="CONCERT · 20TH ANNIVERSARY";title="20周年記念定期演奏会";desc="20年のあゆみに、感謝をこめて。ぜひ聞きに来てください。";rows=CONCERT}
+  if(ev.concert){$("#ptag").textContent="CONCERT · 20TH ANNIVERSARY";title="20周年記念演奏会";desc="20年のあゆみに、感謝をこめて。ぜひ聞きに来てください。";rows=CONCERT}
   else{
     $("#ptag").textContent=`MILESTONE · ${i+1} / ${N}`;
     if(ev.p){title=ev.p;if(ev.k)rows.push(["課題曲",ev.k]);rows.push(["自由曲",ev.p]);rows.push(["作曲",ev.a]);
@@ -1443,15 +1390,12 @@ function chime(lv){if(!soundOn||!ac)return;
   else if(lv===2)note(659.25,0,1.3,.045);
   else note(523.25,0,1.2,.04)}
 $("#snd").onclick=()=>setSound(!soundOn);
-const apBtn=$("#ap");
-apBtn.onclick=()=>{if(atEndNow){autoOn=true;lastAct=0;setTarget(0)}else{autoOn=!autoOn}};
 
 /* ---------- info reveals (GSAP + ScrollTrigger; content is visible without them) ---------- */
 function setupScroll(){
   if(!G||!ST||reduce)return;
   try{
     document.querySelectorAll("#info [data-rv]").forEach(el=>G.from(el,{y:34,opacity:0,duration:1,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 90%",once:true}}));
-    document.querySelectorAll(".bub").forEach((b,i)=>G.to(b,{y:-140-i*30,ease:"none",scrollTrigger:{trigger:"#info",start:"top bottom",end:"bottom bottom",scrub:.6}}));
     G.to("#gl",{opacity:.25,ease:"none",scrollTrigger:{trigger:".stage",start:"top top",end:"bottom top",scrub:true}});
   }catch(e){}
 }
@@ -1489,8 +1433,6 @@ function frame(now){
     U.uBub+=((atEndNow?0:1)-U.uBub)*(1-Math.exp(-dt*2.2));
     setEnd(end&&scrollY<H*.5);
     document.body.classList.toggle("deep",scrollY>H*.5);
-    const ast=atEndNow?"replay":(autoOn?"pause":"play");
-    if(apBtn.dataset.s!==ast){apBtn.dataset.s=ast;apBtn.setAttribute("aria-label",ast==="pause"?"自動再生を止める":ast==="play"?"自動再生を始める":"もう一度見る")}
   }
 }
 
@@ -1521,12 +1463,6 @@ requestAnimationFrame(frame);
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ============ 設定：ここを書き換えると、フォームが動きます ============
-   endpoint … フォームの送信先URL（Formspree などの受け取りサービス）。入れると、ページの中で送信が完了します。
-   mail     … 受け取るメールアドレス。endpoint が空のときは、このアドレスあてのメールを作ります（スマホのメールアプリが開きます）。
-   どちらも空のままだと、「送信先が未設定」と表示されます。 */
-const FORM = { endpoint: '', mail: '', subject: '【ご協賛のお申し込み】20周年記念定期演奏会' };
-
 /* ご協賛のコース。ここを書き換えると、カードとフォームの選択肢の両方が変わります。 */
 const TIERS = [
   { grp: '個人', name: '個人協賛', amount: '1,000円（一律）', gv: '1000円', perk: '' },
@@ -1535,15 +1471,12 @@ const TIERS = [
   { grp: '企業・団体', name: '広告枠 1/2', fig: [2,2], amount: '10,000円', gv: '10000円', perk: 'A4広告枠の1/2' },
   { grp: '企業・団体', name: '広告枠 1/1', fig: [2,4], amount: '20,000円', gv: '20000円', perk: 'A4広告枠の全面' }
 ];
-/* Googleフォームを使うときは、フォームの「送信」→「<>埋め込む」のURL（src="…" の中身）か、共有リンクをここに入れてください。空のままなら、このページのフォームを使います */
-const GFORM = '';
 /* Googleフォームへ、このページのフォームから直接送る設定。action は、フォームURLの /viewform を /formResponse にしたものです。
    E … Googleフォームの質問ID（フォームの name="entry.数字" と同じ）。gv … コースの選択肢は、Googleフォーム側の文言と一字一句同じにしてください */
 const GPOST = { action: 'https://docs.google.com/forms/d/e/1FAIpQLSexaDSTk0ELwrEfhmIWfF3mFSmqXGLIUYEGBlKLBe4LW9jaHw/formResponse' };
 const E = { kind: 'entry.1834485423', courseP: 'entry.1451912709', courseC: 'entry.1358233050',   /* コースは、個人用と企業用で別の質問 */ other: 'entry.11577245',
   pName: 'entry.757442192', pEmail: 'entry.571693525', pTel: 'entry.1831941752', pAddr: 'entry.1758145305',
   cOrg: 'entry.507263538', cPerson: 'entry.1812977518', cEmail: 'entry.1262764383', cTel: 'entry.34443059', cAddr: 'entry.1119030877' };
-const MAP_SRC = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3233.5895528402457!2d137.74456066100447!3d35.85906672018374!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x601cddfae77549bf%3A0x39f703070b842edb!2z5pyo5pu95paH5YyW5YWs5ZySIOaWh-WMluODm-ODvOODqw!5e0!3m2!1sja!2sjp!4v1781309081798!5m2!1sja!2sjp';
 /* ====================================================================== */
 
 const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) { e.textContent = txt; if (txt.includes('【')) e.classList.add('ph'); } return e; };
@@ -1584,10 +1517,9 @@ setTab('個人');
 /* ---- フォームのポップアップ ---- */
 const dlg = $('#formDlg');
 function openForm(i) {
-  $('#thanks').hidden = true; $('#sponsor-form').hidden = false; $('#dlgHint').hidden = false;   // 前回の完了画面が残らないように
+  $('#thanks').hidden = true; $('#sponsor-form').hidden = false;   // 前回の完了画面が残らないように
   if (typeof i === 'number' && radios[i]) { const kr = [...form.querySelectorAll('input[name="' + E.kind + '"]')].find(x => x.value === TIERS[i].grp); if (kr) { kr.checked = true; syncKind(); } radios[i].checked = true; }
   if (typeof i !== 'number') { const kr = [...form.querySelectorAll('input[name="' + E.kind + '"]')].find(x => x.value === curG); if (kr) { kr.checked = true; syncKind(); } }
-  if (GFORM) { const f = $('#gfFrame'); if (!f.src) f.src = GFORM; $('#gfOpen').href = GFORM.replace('?embedded=true', ''); $('#gfWrap').hidden = false; $('#sponsor-form').hidden = true; $('#dlgHint').hidden = true; }
   if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
   document.documentElement.classList.add('modal');
 }
@@ -1665,7 +1597,7 @@ form.addEventListener('invalid', e => {
 form.addEventListener('input', e => e.target.setCustomValidity && e.target.setCustomValidity(''));
 
 function build(d) {
-  return ['【ご協賛のお申し込み】木曽青峰高校20周年記念定期演奏会', '',
+  return ['【ご協賛のお申し込み】木曽青峰高校20周年記念演奏会', '',
     '種別：' + d.kind,
     'コース：' + d.tier,
     (d.kind === '個人' ? 'お名前：' : '企業・団体名／店名：') + d.name,
@@ -1709,32 +1641,13 @@ form.addEventListener('submit', async e => {
       await fetch(GPOST.action, { method: 'POST', mode: 'no-cors', body: p });
       form.reset(); syncKind();
       /* フォームを隠して、完了画面を出す */
-      box.hidden = true; form.hidden = true; $('#dlgHint').hidden = true; $('#thanks').hidden = false;
+      box.hidden = true; form.hidden = true; $('#thanks').hidden = false;
       dlg.querySelector('.dbox').scrollTop = 0; $('#thanksClose').focus({ preventScroll: true });
-    } else if (FORM.endpoint) {
-      const r = await fetch(FORM.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(Object.assign({ _subject: FORM.subject, message: text }, d)) });
-      if (!r.ok) throw new Error(String(r.status));
-      form.reset(); show('お申し込みを受け付けました。ありがとうございます。内容を確認して、部の担当者からご連絡します。');
-    } else if (FORM.mail) {
-      location.href = 'mailto:' + FORM.mail + '?subject=' + encodeURIComponent(FORM.subject) + '&body=' + encodeURIComponent(text);
-      show('メールアプリが開きます。内容を確認して、そのまま送信してください。開かないときは、下のボタンで内容をコピーして、' + FORM.mail + ' あてにお送りください。', text);
-    } else {
-      show('（事務局の方へ）送信先が未設定です。このファイルの FORM に、受け取るメールアドレスか送信先URLを入れてください。', text);
     }
   } catch (err) {
-    show('送信できませんでした。お手数ですが、下のボタンで内容をコピーして、' + (FORM.mail || '事務局') + ' あてにお送りください。', text);
+    show('送信できませんでした。お手数ですが、下のボタンで内容をコピーして、' + '事務局' + ' あてにお送りください。', text);
   } finally { btn.disabled = false; }
 });
-
-/* ---- 数字が数え上がる ---- */
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return; io.unobserve(e.target);
-  if (reduce) return;
-  const el = e.target, n = +el.dataset.count; let t0; el.textContent = '0';
-  const step = t => { if (t0 === undefined) t0 = t; const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
-}), { threshold: .6 });
-$$('[data-count]').forEach(el => io.observe(el));
 
 /* ---- 写真が読めないときは、枠だけにする ---- */
 const dummy = t => 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a1d3e3"/><stop offset=".6" stop-color="#31a6f6"/><stop offset="1" stop-color="#0b4a8a"/></linearGradient></defs><rect width="800" height="800" fill="url(#g)"/><path d="M0 520L140 400L260 480L400 330L540 470L660 390L800 500V800H0Z" fill="rgba(255,255,255,.28)"/><path d="M0 640C140 590 260 690 400 640S660 590 800 640V800H0Z" fill="rgba(255,255,255,.22)"/><text x="400" y="300" fill="#fff" font-size="44" font-family="sans-serif" text-anchor="middle" opacity=".9">' + t + '</text></svg>');
@@ -1752,7 +1665,7 @@ $$('.shot img').forEach(i => { const f = () => { if (i.dataset.d) return; i.data
   const w=innerWidth,h=innerHeight,r0=Math.min(w,h)*.17,r1=Math.hypot(w,h)*.55,T=2600,D=500;
   let t0=0,fin=false;
   const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
-  const set=r=>el.style.setProperty("--r",r+"px");
+  const set=r=>el.style.setProperty("--r",(r/3).toFixed(1)+"px");   // 1/3の大きさで描いて3倍に拡大しているので、半径も1/3
   set(r0);
   const skip=()=>{if(fin)return;fin=true;set(r1);done()};
   ["pointerdown","keydown","wheel"].forEach(e=>addEventListener(e,skip,{once:true,passive:true}));
@@ -1820,12 +1733,14 @@ $$('.shot img').forEach(i => { const f = () => { if (i.dataset.d) return; i.data
    色は FOG の中だけ。濃さは CSS の --fog-a。 */
 (() => {
   const FOG = {
-    highlight: 0x7fc0dc,   // 明るいもや（泡色より少し濃く：白い文字が読めるように）
-    midtone:   0x31a6f6,   // 空
-    lowlight:  0x06336a,   // 深い青
+    highlight: 0x6fb0d8,   // 雲の明るい部分（青みのある水色。白い文字が読めるよう、白には寄せない）
+    midtone:   0x3a9be0,   // 雲の中間の青
+    lowlight:  0x0a4a8c,   // 雲のあいだの、深い青
     base:      0x0b5598,   // 情報ページの背景に近い青
-    blur: 0.6, zoom: 1, speed: 0.8,
-    ratio: 0.7             // 描く細かさ（小さいほど軽い。霧はぼかしなので 0.7 でも気づかない）
+    blur: 0.85,            // 大きいほど、ふんわりぼける（輪郭がやわらかい雲になる）
+    zoom: 1.3,             // 大きいほど、雲のかたまりが大きくなる
+    speed: 1.0,            // 流れる速さ（小さいほどゆっくり）
+    ratio: 0.6             // 描く細かさ（ぼかしなので低くても分からない。小さいほど軽い）
   };
   const wrap = document.getElementById('fogwrap'), el = document.getElementById('fog'), info = document.getElementById('info');
   if (!wrap || !el || !info || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1850,7 +1765,8 @@ $$('.shot img').forEach(i => { const f = () => { if (i.dataset.d) return; i.data
   };
   const stop = () => { el.classList.remove('on'); if (fx) { try { fx.destroy(); } catch (e) {} fx = null; } };
   /* #info の手前 800px で読み込みだけ先に済ませ、実際に見えたら動かし、見えなくなったら止める */
-  new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) ensure(); }, { rootMargin: '800px 0px' }).observe(info);
+  /* three.js と Vanta は合わせて約600KB。導入や年表のあいだに読み込むと、動きが止まるので、年表の最後に着いてから読み込む */
+  new MutationObserver((_, mo) => { if (document.body.classList.contains('atend')) { mo.disconnect(); window.requestIdleCallback ? requestIdleCallback(() => ensure(), { timeout: 300 }) : setTimeout(ensure, 300); } }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   new IntersectionObserver(es => { seen = es.some(e => e.isIntersecting); seen ? start() : stop(); }).observe(info);
   document.addEventListener('visibilitychange', () => { document.hidden ? stop() : (seen && start()); });
 })();
