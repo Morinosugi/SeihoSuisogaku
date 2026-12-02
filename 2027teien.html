@@ -918,6 +918,29 @@ html.fr .ch{animation-play-state:running}
 /* 左右から入る項目が、入る前に画面の外で幅を押し広げていた。枠の中で切る（スクロール枠は作らない） */
 .paper,.paper .facts{overflow-x:clip}
 html,body{overflow-x:clip;max-width:100%}
+
+/* ===== v27f：部について（PC）。ボタンは、縦書きの文章の左隣に、下をそろえて並べる ===== */
+@media (min-width:1024px){
+  .photo .iw{display:flex;justify-content:flex-end;align-items:flex-end;gap:clamp(28px,3vw,48px)}
+  .photo .vblock{margin-left:0}
+  .photo .acts{order:-1;margin:0 0 6px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+}
+
+/* ===== v27g：協賛の冒頭。見出し・文章・表・ボタンの幅をそろえる ===== */
+#i-sponsor .iw>p,#i-sponsor .iw>p.lede{max-width:none}
+#i-sponsor .iw>p{text-wrap:pretty}
+#i-sponsor .iw>p.lede{text-wrap:wrap}
+/* 表：文字数に合わせて列の幅を決め、「まで」だけ次の行に落ちないようにする */
+@media (min-width:860px){.sp-sum{grid-template-columns:1.3fr .9fr 1.35fr 1.15fr}}
+.sp-sum dd{text-wrap:balance;overflow-wrap:normal;word-break:auto-phrase}
+.sp-sum dd{font-size:clamp(15px,1.2vw,16px)}
+#i-sponsor .iw>p.lede{font-size:clamp(16px,1.6vw,21px);line-height:2}
+
+/* ===== v27h：部について（PC）。ボタンも縦書きにして、文章と同じ向きにする ===== */
+@media (min-width:1024px){
+  .photo .acts{flex-direction:row-reverse;align-items:flex-end;gap:12px}
+  .photo .acts .btn{writing-mode:vertical-rl;padding:26px 15px;min-height:0;letter-spacing:.28em;line-height:1.4;white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -1033,7 +1056,7 @@ html,body{overflow-x:clip;max-width:100%}
       <h2>感謝をこめて</h2>
       <p class="lede">木曽青峰高校吹奏楽部は、おかげさまで<strong><span class="tcy">20</span>周年</strong>を迎えます。</p><p>木曽地域の皆さまから、地域での演奏会など多くの演奏の機会をいただいてきました。心より感謝申し上げます。</p><p>部活目標のとおり、ひとつひとつの音に気持ちをこめて練習を重ねています。来年度のコンクールでは東海大会出場をめざし、<span class="tcy">12</span>月にはアンサンブルコンテストの地区大会にも挑戦します。</p><p><strong>ぜひ聞きに来てください。</strong>部員一同、心をこめて演奏いたします。</p><p><strong>金賞</strong>を目指して、日々練習しています。私たちの目印は音です。</p>
     </div>
-    <div class="acts" data-rv><a class="btn" href="https://seihosuisogaku.morinosugi.com/" target="_blank" rel="noopener">部の公式サイトへ</a><a class="btn" href="https://www.instagram.com/shwo._.official" target="_blank" rel="noopener">Instagram @shwo._.official</a></div>
+    <div class="acts" data-rv><a class="btn" href="https://seihosuisogaku.morinosugi.com/" target="_blank" rel="noopener">部の公式サイトへ</a></div>
   </div></section>
 
   <section class="numsec"><div class="iw">
