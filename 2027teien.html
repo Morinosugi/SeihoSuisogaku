@@ -913,6 +913,11 @@ html.fr .ch{animation-play-state:running}
 .veil-msg{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(6,40,90,.55)}
 #i-prog .veil-msg{background:rgba(239,230,210,.82)}
 .veil>.stages,.veil>.rows{filter:none;opacity:.12}
+
+/* ===== v27e：スマホで横にはみ出して画面が縮む不具合 ===== */
+/* 左右から入る項目が、入る前に画面の外で幅を押し広げていた。枠の中で切る（スクロール枠は作らない） */
+.paper,.paper .facts{overflow-x:clip}
+html,body{overflow-x:clip;max-width:100%}
 </style>
 </head>
 <body>
