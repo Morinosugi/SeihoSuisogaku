@@ -941,6 +941,15 @@ html,body{overflow-x:clip;max-width:100%}
   .photo .acts{flex-direction:row-reverse;align-items:flex-end;gap:12px}
   .photo .acts .btn{writing-mode:vertical-rl;padding:26px 15px;min-height:0;letter-spacing:.28em;line-height:1.4;white-space:nowrap}
 }
+
+/* ===== v27i：ポスターはA判（1:√2）で小さめに。PCではボタンをポスターの横に置く ===== */
+.shot.poster{max-width:min(100%,340px);aspect-ratio:210/297}
+.paper .posterrow .actions{margin-top:20px}
+@media (min-width:860px){
+  .paper .posterrow{display:flex;align-items:flex-end;gap:clamp(28px,4vw,56px);margin-top:18px}
+  .paper .posterrow .shot.poster{margin:0;flex:0 0 auto;width:clamp(260px,24vw,340px)}
+  .paper .posterrow .actions{margin:0 0 4px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+}
 </style>
 </head>
 <body>
@@ -1038,8 +1047,10 @@ html,body{overflow-x:clip;max-width:100%}
         <div><dt>入場</dt><dd>無料<em>整理券は不要です。先着順・自由席です。</em></dd></div>
       </dl>
       <h3 class="mini" style="margin-top:56px">POSTER　ポスター</h3>
-      <figure class="shot poster wip" data-label="【画像】ポスター（photos/poster.jpg）"><img src="photos/poster.jpg" alt="木曽青峰高校20周年記念演奏会のポスター" loading="lazy"><div class="veil-msg" role="note"><b>準備中</b></div></figure>
-      <div class="actions"><a class="btn" href="#i-access">アクセスを見る</a><a class="btn solid" href="#i-sponsor">ご協賛のお願い</a></div>
+      <div class="posterrow">
+        <figure class="shot poster wip" data-label="【画像】ポスター（photos/poster.jpg）"><img src="photos/poster.jpg" alt="木曽青峰高校20周年記念演奏会のポスター" loading="lazy"><div class="veil-msg" role="note"><b>準備中</b></div></figure>
+        <div class="actions"><a class="btn" href="#i-access">アクセスを見る</a><a class="btn solid" href="#i-sponsor">ご協賛のお願い</a></div>
+      </div>
     </div>
   </div></section>
 
