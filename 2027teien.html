@@ -86,7 +86,7 @@ body.atend #gl,body.atend .mk .ring{touch-action:pan-y}
 .mk .core::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:rgb(var(--tint))}
 .mk .stem{position:absolute;left:0;bottom:calc(var(--R)*var(--k));width:1px;height:var(--h);background:linear-gradient(transparent,rgba(255,255,255,.55));pointer-events:none}
 .mk .stem::after{content:"";position:absolute;left:-2.5px;top:-3px;width:6px;height:6px;border-radius:50%;background:rgb(var(--tint))}
-.mk .lb{position:absolute;left:0;bottom:calc(var(--R)*var(--k) + var(--h) + 10px);transform:translateX(-50%);text-align:center;white-space:nowrap;pointer-events:none;opacity:calc(.62 + .38*var(--n));text-shadow:0 1px 10px rgba(0,25,60,.55)}
+.mk .lb{position:absolute;left:0;bottom:calc(var(--R)*var(--k) + var(--h) + 10px);transform:translateX(-50%);text-align:center;white-space:nowrap;pointer-events:none;opacity:calc(.62 + .38*var(--n));}
 .mk .lb b{display:block;font:300 34px/1.1 var(--font);letter-spacing:.1em;transform:scale(calc(1 + .5*var(--n)));transform-origin:50% 100%;will-change:transform}
 .mk.big .lb b{font-size:40px}
 .mk .lb em{display:block;font-style:normal;font-size:12px;letter-spacing:.1em;margin-top:4px;color:rgba(255,255,255,.88)}
@@ -95,7 +95,7 @@ body.atend #gl,body.atend .mk .ring{touch-action:pan-y}
 .head{transition:opacity .5s;position:fixed;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;
   padding:calc(24px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px));pointer-events:none}
 body.deep .head{opacity:0;pointer-events:none}
-.brand{display:flex;align-items:center;gap:12px;font-family:var(--font);font-weight:500;font-size:16px;letter-spacing:.06em;line-height:1.3;text-shadow:0 1px 10px rgba(0,30,70,.45)}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--font);font-weight:500;font-size:16px;letter-spacing:.06em;line-height:1.3;}
 .brand small{display:block;font-family:var(--font);font-weight:400;font-size:11px;letter-spacing:.24em;opacity:.9;margin-top:3px}
 .mark{position:relative;width:34px;height:34px;flex:none;display:grid;place-items:center}
 .mark svg{width:34px;height:30px}
@@ -109,7 +109,7 @@ body.deep .head{opacity:0;pointer-events:none}
 
 #intro{position:fixed;inset:0;z-index:3;display:grid;place-items:center;cursor:pointer;transition:opacity 1s ease,visibility 1s}
 #intro.gone{opacity:0;visibility:hidden;pointer-events:none}
-.intro-text{position:relative;text-align:center;display:grid;gap:.7em;padding:0 max(18px,env(safe-area-inset-left,0px));margin-top:-2vh;text-shadow:0 2px 22px rgba(0,25,60,.55)}
+.intro-text{position:relative;text-align:center;display:grid;gap:.7em;padding:0 max(18px,env(safe-area-inset-left,0px));margin-top:-2vh;}
 .intro-text::before{content:"";position:absolute;inset:-14% -10%;z-index:-1;background:radial-gradient(closest-side,rgba(8,36,96,.34),transparent);pointer-events:none}
 .intro-text p,.intro-text h1{margin:0;line-height:1.45;text-wrap:balance}
 .l1{font-family:var(--font);font-weight:500;font-size:clamp(14px,1.9vw,24px);letter-spacing:.12em}
@@ -127,7 +127,7 @@ body.deep .head{opacity:0;pointer-events:none}
 #ui{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.2s .4s}
 #ui.on{opacity:1}
 body.nohint .hint,body.atend .hint,body.atend .legend{opacity:0!important;pointer-events:none!important;transition:opacity .6s}
-.hint{position:absolute;left:50%;bottom:calc(66px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);text-align:center;font-family:var(--font);font-size:11px;letter-spacing:.3em;line-height:1.9;display:grid;justify-items:center;gap:10px;width:max-content;max-width:90vw;text-shadow:0 1px 8px rgba(0,30,70,.5)}
+.hint{position:absolute;left:50%;bottom:calc(66px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);text-align:center;font-family:var(--font);font-size:11px;letter-spacing:.3em;line-height:1.9;display:grid;justify-items:center;gap:10px;width:max-content;max-width:90vw;}
 .hint .knob{display:flex;align-items:center}
 .hint .knob i{display:block;width:44px;height:1px;background:rgba(255,255,255,.65)}
 .hint .knob b{display:block;width:12px;height:20px;border-radius:7px;border:1px solid #fff;margin:0 8px;position:relative}
@@ -167,7 +167,7 @@ body.nohint .hint,body.atend .hint,body.atend .legend{opacity:0!important;pointe
 .nav button[disabled]{opacity:.4;cursor:default}
 .src{font-size:11.5px!important;color:rgba(255,255,255,.6)!important;line-height:1.8!important}
 
-.endcap{position:fixed;z-index:2;left:38%;right:5%;top:17%;display:grid;gap:10px;justify-items:start;opacity:0;transform:translateY(14px);transition:opacity 1s,transform 1s;pointer-events:none;text-shadow:0 2px 18px rgba(0,20,50,.6)}
+.endcap{position:fixed;z-index:2;left:38%;right:5%;top:17%;display:grid;gap:10px;justify-items:start;opacity:0;transform:translateY(14px);transition:opacity 1s,transform 1s;pointer-events:none;}
 .endcap.on{opacity:1;transform:none}
 .endcap .e1{margin:0;font-family:var(--font);font-size:14px;letter-spacing:.34em;color:var(--coral)}
 .endcap .e2{margin:0;font-family:var(--font);font-weight:500;font-size:clamp(28px,4.6vw,62px);line-height:1.35;letter-spacing:.04em}
@@ -407,7 +407,7 @@ html.modal{overflow:hidden!important}
 .numsec{min-height:90svh;display:grid;place-items:center;text-align:center;padding:60px 0}
 .numsec p{max-width:none!important;margin:0}
 .numsec .nl{font:500 13px var(--font);letter-spacing:.5em;color:#d6eef7}
-.bignum{font:300 clamp(110px,34vw,340px)/1 var(--font);letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 70px rgba(255,255,255,.3);margin:8px 0 6px!important}
+.bignum{font:300 clamp(110px,34vw,340px)/1 var(--font);letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#fff;margin:8px 0 6px!important}
 .numsec .nsub{font:300 clamp(14px,2.6vw,20px) var(--font);letter-spacing:.3em;color:#d6eef7}
 /* 写真は、スクロールで少しずつ大きくなる */
 /* 一覧の行は、触れると色が変わる */
@@ -420,7 +420,7 @@ html{font-synthesis:none}
 .btn,.nav button,.ifoot button,.about,.dclose{font-family:var(--font)}
 
 /* 最初の画面：参考のように「細い・軽い・余白」の三段（小・大・小） */
-.intro-text{text-shadow:0 1px 16px rgba(10,10,60,.35);gap:1.1em}
+.intro-text{gap:1.1em}
 .intro-text::before{inset:-30% -14%;background:radial-gradient(closest-side,rgba(14,14,70,.5),transparent)}
 .l1,.l3{font-weight:400;letter-spacing:.2em;font-size:clamp(13px,1.6vw,20px);opacity:.92}
 .l2{font-weight:300;font-size:clamp(28px,5.2vw,70px);letter-spacing:.01em;line-height:1.25!important}
@@ -441,7 +441,7 @@ body.atend .head .brand{opacity:0;transition:opacity .8s}
 .endcap{left:0;right:0;top:calc(15% + env(safe-area-inset-top,0px));justify-items:center;text-align:center;gap:0;padding-bottom:96px}
 .endcap .e1{display:flex;align-items:center;gap:16px;font-size:12px;letter-spacing:.5em;color:#ffb3c0;margin:0 0 26px}
 .endcap .e1::before,.endcap .e1::after{content:"";width:34px;height:1px;background:rgba(255,179,192,.6)}
-.endcap .e2{font-family:var(--font);font-weight:400;font-size:clamp(38px,11vw,82px);line-height:1.5;letter-spacing:.16em;padding-left:.16em;text-shadow:0 0 40px rgba(161,211,227,.35)}
+.endcap .e2{font-family:var(--font);font-weight:400;font-size:clamp(38px,11vw,82px);line-height:1.5;letter-spacing:.16em;padding-left:.16em;}
 .endcap::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:78px;background:linear-gradient(rgba(255,255,255,.7),transparent)}
 @media (max-width:700px){.endcap{left:0;right:0;top:calc(14% + env(safe-area-inset-top,0px))}}
 
@@ -591,7 +591,6 @@ body.atend .head .brand{opacity:0;transition:opacity .8s}
 .ch{animation-play-state:paused}
 html.fr .ch{animation-play-state:running}
 /* 文字の読みやすさ：雲の明るい所に重なっても読めるよう、ごく薄い影を足す */
-.isec p,.isec h2,.isec h3,.facts dd,.rows dd,.rows dt,.news p,.acc summary{text-shadow:0 1px 14px rgba(2,28,62,.55)}
 /* ===== 開催のご案内：新聞のレイアウト =====
    他の区画は「見出し＋文章」の型を避けて、ここは新聞の1面のように、罫線・段組みで組む */
 .paper{text-align:left;padding-top:clamp(6px,3vw,30px)}
@@ -681,7 +680,6 @@ html.fr .ch{animation-play-state:running}
 .photo .vblock .lede{margin:0 0 0 20px;font-size:clamp(17px,1.9vw,24px);font-weight:500;line-height:2}
 .tcy{text-combine-upright:all}
 /* 縦書きの小さな文字は、影を大きくぼかすとにじむので、細くはっきりした影にする */
-.photo .vblock h2,.photo .vblock p{text-shadow:0 1px 3px rgba(2,22,50,.7)}
 .photo .acts{margin-top:40px}
 @media (max-width:700px){.photo .vblock{height:min(68svh,580px)}.photo .vblock p{font-size:14px;line-height:2.1}.photo .vblock .lede{font-size:16px}.photo .vblock h2{font-size:30px}}
 /* プログラム：紙に刷ったプログラム。クリーム色の紙・茶色のインク・明朝・中央そろえ */
@@ -780,11 +778,11 @@ html.fr .ch{animation-play-state:running}
 .hero-pin::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(2,22,50,.35),rgba(2,22,50,0) 30%,rgba(2,22,50,0) 45%,rgba(2,22,50,.78))}
 .hero-cover{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;overflow:visible;transform-origin:50% 50%;will-change:transform,opacity}
 .hero-cover text{font-family:var(--font)}
-.hero-k{position:absolute;z-index:3;left:max(24px,env(safe-area-inset-left,0px));top:calc(78px + env(safe-area-inset-top,0px));margin:0;font:500 14px var(--font);letter-spacing:.2em;text-shadow:0 1px 10px rgba(0,30,70,.5)}
+.hero-k{position:absolute;z-index:3;left:max(24px,env(safe-area-inset-left,0px));top:calc(78px + env(safe-area-inset-top,0px));margin:0;font:500 14px var(--font);letter-spacing:.2em;}
 .hero-k span{margin-left:.8em;font-weight:300;font-size:11px;letter-spacing:.3em;color:#d6eef7}
 .hero-t{position:absolute;z-index:3;left:max(24px,env(safe-area-inset-left,0px));right:max(24px,env(safe-area-inset-right,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px))}
-.hero-t .lh{margin:0;font-weight:700;font-size:clamp(26px,5.2vw,64px);line-height:1.25;text-shadow:0 2px 18px rgba(2,22,50,.6)}
-.hero-t p{margin:14px 0 0;max-width:none;font:300 clamp(12px,1.6vw,16px) var(--font);letter-spacing:.24em;color:#e6f3f9;text-shadow:0 1px 10px rgba(2,22,50,.6)}
+.hero-t .lh{margin:0;font-weight:700;font-size:clamp(26px,5.2vw,64px);line-height:1.25;}
+.hero-t p{margin:14px 0 0;max-width:none;font:300 clamp(12px,1.6vw,16px) var(--font);letter-spacing:.24em;color:#e6f3f9;}
 .hero-s{position:absolute;z-index:3;right:max(24px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));font:300 11px var(--font);letter-spacing:.4em;writing-mode:vertical-rl;display:none}
 .hero-s::after{content:"";display:block;width:1px;height:40px;margin:10px auto 0;background:#fff;animation:hs 2s ease-in-out infinite}
 @keyframes hs{50%{transform:scaleY(.4);transform-origin:top}}
@@ -793,7 +791,7 @@ html.fr .ch{animation-play-state:running}
 /* ひとこと＋写真の区切り */
 .stmt.ph{position:relative;overflow:hidden;background:#06336a}
 .stmt.ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(2,22,50,.55),rgba(2,22,50,.35) 50%,rgba(2,22,50,.6))}
-.stmt.ph .st{position:relative;z-index:2;text-shadow:0 2px 20px rgba(2,22,50,.7)}
+.stmt.ph .st{position:relative;z-index:2;}
 /* お問い合わせ */
 .contact{margin-top:56px;padding-top:28px;border-top:2px solid #0b2a4a}
 .contact h3{margin:0 0 12px;font:700 clamp(18px,2.4vw,22px) var(--font)}
@@ -861,6 +859,60 @@ html.fr .ch{animation-play-state:running}
 .s-wipe .ln{clip-path:inset(-10px 100% -10px -10px)}
 .s-wipe .ln.in{clip-path:inset(-20px)}
 @media (prefers-reduced-motion:reduce){.s-char .ch{transform:none;transition:none}.s-wipe .ln{clip-path:none}}
+/* ===== v27：決定事項の反映（2026-12-02） ===== */
+/* 数字の窓の題名：左の余白を、ほかの区画にそろえる（パソコン56px／スマホ28px） */
+.hero-k,.hero-t{left:28px}.hero-t{right:28px}
+@media (min-width:1024px){.hero-k,.hero-t{left:56px}.hero-t{right:56px}}
+/* 情報ページのヘッダー：下から上がらず、その場に固定。数字の窓が終わって写真いっぱいになってから、ふわっと出す */
+.gnav{position:fixed;left:0;right:0;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px);transition:opacity .7s ease,transform .7s ease,visibility 0s .7s}
+.gnav.show{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .7s ease,transform .7s ease}
+/* 開催のご案内：項目は左右から入る。一文は最後に表示 */
+.facts dt small{display:none}
+.paper .lead{margin:32px 0 0;max-width:none;font-size:clamp(17px,2.2vw,24px);line-height:1.9;font-weight:500}
+.rv-on [data-an="side"]>*{transition:transform 1.1s var(--e),opacity .9s ease;transition-delay:calc(var(--k,0)*220ms)}
+.rv-on [data-an="side"]:not(.in)>*{opacity:0;transform:translate(-56px,-18px)}
+.rv-on [data-an="side"]:not(.in)>*:nth-child(even){transform:translate(56px,-18px)}
+.rv-on [data-an="fade"]{transition:opacity 1.1s ease}
+.rv-on [data-an="fade"]:not(.in){opacity:0}
+/* Instagram：右から滑りこむ動き（回転をやめて、GPUで描くようにして、なめらかに） */
+.rv-on [data-an="cards"]>*{will-change:transform,opacity;backface-visibility:hidden;transition:transform 1s var(--e),opacity .8s ease;transition-delay:calc(var(--k,0)*90ms)}
+.rv-on [data-an="cards"]:not(.in)>*{transform:translate3d(96px,0,0);opacity:0}
+/* フォームの選択肢：選ばれたら、紺の塗り＋白文字（緑は使わない） */
+.dbox .rad input:checked+span{background:#083d74;border-color:#083d74;color:#fff}
+.dbox .rad input:checked+span::before{border-color:#fff;background-color:#083d74}
+
+/* ===== v27b：2026-12-02 午後の修正 ===== */
+/* 「いただいた情報は…」を、ボタンから離す */
+.fnote{margin-top:28px}
+/* ポップアップの×：スライダー（スクロールバー）と重ならないよう、フォームの中に入れて、スクロールしても上に残す */
+.dclose{position:sticky;top:0;right:auto;float:none;display:grid;margin:-16px -16px -30px auto;z-index:3}
+.dlg .dbox{scrollbar-gutter:stable}
+@media (max-width:700px){.dclose{margin:-12px -8px -30px auto}}
+/* コースの切り替え：薄いグレーの丸い帯に、選んだ側だけ色のついた丸ボタン（添付のタブビューの形） */
+.sheet .tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:28px;padding:0;border:0;border-radius:999px;background:#eceff3}
+.sheet .tabs button,.sheet .tabs button+button{min-height:52px;margin:0;padding:0 1em;border:0;border-radius:999px;background:transparent;color:#0b5598;font:700 15px var(--font);letter-spacing:.06em;box-shadow:none;transition:background-color .25s,color .25s}
+.sheet .tabs button[aria-selected=false]{background:transparent;color:#0b5598;border:0;box-shadow:none}
+.sheet .tabs button[aria-selected=true]{background:#0b5598;color:#fff;border:0;box-shadow:none;margin:0;padding-bottom:0}
+.sheet .tabs button[aria-selected=true]::before{content:none}
+@media (hover:hover){.sheet .tabs button[aria-selected=false]:hover{background:rgba(11,85,152,.1);color:#0b5598}}
+/* 一覧は、タブとつなげた箱をやめて、ふつうの表に */
+.sheet .tiers{margin-top:8px;padding:0;background:transparent;border:0}
+
+/* ===== v27c：パソコンで崩れた2か所 ===== */
+/* お知らせ：日付の幅に合わせて列を広げ、タグと重ならないようにする */
+.news time{white-space:nowrap}
+.news .nt{white-space:nowrap}
+@media (min-width:601px){.news li{grid-template-columns:max-content max-content 1fr;column-gap:24px}}
+@media (min-width:1024px){.news li{grid-template-columns:max-content max-content 1fr;column-gap:32px}}
+/* コースの表：広告枠の図がない行（個人）でも、ボタンは最後の列に置く。文字は折り返さない */
+@media (min-width:701px){.tier .adfig{grid-column:4}.tier .btn{grid-column:5;white-space:nowrap}}
+
+/* ===== v27d：情報ページのスクロールを軽く ===== */
+/* すりガラス（背景ぼかし）は、動く背景の上だと毎フレーム計算されて重い。ほぼ不透明の色に置き換える */
+.gnav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(4,40,86,.95)}
+.veil-msg{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(6,40,90,.55)}
+#i-prog .veil-msg{background:rgba(239,230,210,.82)}
+.veil>.stages,.veil>.rows{filter:none;opacity:.12}
 </style>
 </head>
 <body>
@@ -888,7 +940,6 @@ html.fr .ch{animation-play-state:running}
 <section id="intro" role="button" tabindex="0" aria-label="クリックして20年のあゆみを見る">
   <div class="intro-text" id="introText">
     <h1 class="l1">木曽青峰高校20周年記念演奏会</h1>
-    <p class="l2">Twenty years, one sound.</p>
     <p class="l3">2027年7月25日（日）　木曽文化公園文化ホール</p>
   </div>
   <div class="cta">
@@ -953,20 +1004,11 @@ html.fr .ch{animation-play-state:running}
   <section class="isec" id="i-info"><div class="iw">
     <div class="paper" data-rv>
       <div class="mast" aria-hidden="true"></div>
-      <div class="top">
-        <div class="hd">
-          <p class="deck">木曽の人たちを元気づけたい。木曽の吹奏楽を盛り上げたい。</p>
-        </div>
-      </div>
       <dl class="facts">
-        <div><dt>日時<small>WHEN</small></dt><dd>2027年7月25日（日）<em>開場・開演の時刻は未定です。</em></dd></div>
-        <div><dt>会場<small>WHERE</small></dt><dd>木曽文化公園文化ホール<em>〒399-6101 長野県木曽郡木曽町日義4898-37</em></dd></div>
-        <div><dt>入場<small>ADMISSION</small></dt><dd>無料<em>整理券は不要です。先着順・自由席です。</em></dd></div>
+        <div><dt>日時</dt><dd>2027年7月25日（日）<em>開場・開演の時刻は未定です。</em></dd></div>
+        <div><dt>会場</dt><dd>木曽文化公園文化ホール<em>〒399-6101 長野県木曽郡木曽町日義4898-37</em></dd></div>
+        <div><dt>入場</dt><dd>無料<em>整理券は不要です。先着順・自由席です。</em></dd></div>
       </dl>
-      <div class="story">
-        <p>木曽山林高校と、木曽西・木曽東高校が統合してできた木曽高校。120年以上の歴史のなかで2度の統合を経て、平成19年に木曽青峰高等学校がスタートしました。</p>
-        <p>それから20年。木曽の山あいで続けてきた吹奏楽部の演奏を、ホールでお聞きください。</p>
-      </div>
       <h3 class="mini" style="margin-top:56px">POSTER　ポスター</h3>
       <figure class="shot poster wip" data-label="【画像】ポスター（photos/poster.jpg）"><img src="photos/poster.jpg" alt="木曽青峰高校20周年記念演奏会のポスター" loading="lazy"><div class="veil-msg" role="note"><b>準備中</b></div></figure>
       <div class="actions"><a class="btn" href="#i-access">アクセスを見る</a><a class="btn solid" href="#i-sponsor">ご協賛のお願い</a></div>
@@ -1008,12 +1050,6 @@ html.fr .ch{animation-play-state:running}
     </ol>
     <dl class="rows plain"><div><dt>見どころ・ゲスト</dt><dd>歴代の卒業生との合同演奏を予定しています</dd></div></dl>
     <div class="veil-msg" role="note"><b>未定</b><span>曲目やゲストは、決まり次第お知らせします</span></div>
-    </div>
-    <h3 class="mini" data-rv style="margin-top:56px">SCENES　これまでの演奏会から</h3>
-    <div class="scenes" data-rv>
-      <figure class="shot soft" data-label="【写真】演奏会の様子（photos/02.jpg）"><img src="2027/teien/02.png" alt="昨年度の定期演奏会" loading="lazy"></figure>
-      <figure class="shot soft" data-label="【写真】部員の表情（photos/03.jpg）"><img src="2027/teien/03.jpg" alt="中庭での演奏" loading="lazy"></figure>
-      <figure class="shot soft" data-label="【写真】地域での演奏（photos/04.jpg）"><img src="2027/teien/04.jpg" alt="文化祭での演奏" loading="lazy"></figure>
     </div>
   </div></section>
 
@@ -1074,7 +1110,7 @@ html.fr .ch{animation-play-state:running}
       <h3>お問い合わせ</h3>
       <p><b>木曽青峰高校吹奏楽部</b>（学校の代表電話）</p>
       <p class="tel"><a href="tel:0264222119">TEL 0264-22-2119</a></p>
-      <p class="cn">ご不明な点は、お電話か、お申し込みフォームの「ご質問・メッセージ」欄からお知らせください。</p>
+      <p class="cn">ご不明な点は、お電話、Instagramのメッセージ（DM）、またはお申し込みフォームの「ご質問・メッセージ」欄からお知らせください。<br><a class="inl" href="https://www.instagram.com/shwo._.official" target="_blank" rel="noopener">Instagram @shwo._.official</a></p>
     </div>
   </div></section>
 
@@ -1126,8 +1162,8 @@ html.fr .ch{animation-play-state:running}
 
 <!-- 協賛のお申し込みフォーム（ポップアップ） -->
 <dialog id="formDlg" class="dlg" aria-labelledby="dlgT">
-  <button type="button" class="dclose" id="dlgClose" aria-label="閉じる">×</button>
   <div class="dbox">
+    <button type="button" class="dclose" id="dlgClose" aria-label="閉じる">×</button>
     <p class="dsub">SPONSORS</p>
     <h2 id="dlgT">ご協賛のお申し込み</h2>
     <form id="sponsor-form" novalidate>
@@ -1928,7 +1964,7 @@ $$('.shot img,.bgphoto img').forEach(i => { const f = () => { if (i.dataset.d) r
     io.observe(ct);
   }else if(ct){ct.textContent=ct.dataset.to}
   const ph=[...document.querySelectorAll(".bgphoto")];
-  if(ph.length&&!reduce){let tk=0;const up=()=>{tk=0;const vh=innerHeight;ph.forEach(el=>{const r=el.getBoundingClientRect(),p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.9)));const im=el.firstElementChild;if(im)im.style.transform="scale("+(1.16-.16*p).toFixed(3)+")"})};
+  if(ph.length&&!reduce){let tk=0;const up=()=>{tk=0;const vh=innerHeight;ph.forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;const p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.9)));const im=el.firstElementChild;if(im)im.style.transform="scale("+(1.16-.16*p).toFixed(3)+")"})};
     addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(up)},{passive:true});up()}
 })();
 </script>
@@ -1967,7 +2003,7 @@ $$('.shot img,.bgphoto img').forEach(i => { const f = () => { if (i.dataset.d) r
     blur: 0.85,            // 大きいほど、ふんわりぼける（輪郭がやわらかい雲になる）
     zoom: 1.3,             // 大きいほど、雲のかたまりが大きくなる
     speed: 1.0,            // 流れる速さ（小さいほどゆっくり）
-    ratio: 0.6             // 描く細かさ（ぼかしなので低くても分からない。小さいほど軽い）
+    ratio: 0.4             // 描く細かさ（ぼかしなので低くても分からない。小さいほど軽い）
   };
   const wrap = document.getElementById('fogwrap'), el = document.getElementById('fog'), info = document.getElementById('info');
   if (!wrap || !el || !info || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -2015,21 +2051,22 @@ $$('.shot img,.bgphoto img').forEach(i => { const f = () => { if (i.dataset.d) r
    対応表 MAP の「セレクタ → 動きの名前」を書き換えると、どこにどの動きをつけるかを変えられます */
 (function(){
   if(matchMedia("(prefers-reduced-motion:reduce)").matches||!("IntersectionObserver" in window))return;
-  const MAP=[[".paper .mast","rule"],[".paper .deck","wipe"],[".paper .facts","wipes"],[".vblock","vcol"],[".numsec .nl","track"],[".numsec .nsub","track"],
-    [".stages","center"],[".scenes","dirs"],["#igrid","cards"],[".steps","wipes"],[".apply","stamp"],[".mapbox","iris"],[".mapcard","wipe"]];
+  const MAP=[[".paper .facts","side"],[".vblock","fade"],["#igrid","cards"]];
   const els=[];
   MAP.forEach(([q,a])=>document.querySelectorAll("#info "+q).forEach(el=>{el.setAttribute("data-an",a);els.push(el)}));
-  /* ひとこと：1つ目は文字を1つずつに分ける。3つ目は左から拭う。2つ目は元のまま */
-  const st=[...document.querySelectorAll(".stmt")];
-  if(st[2])st[2].classList.add("s-wipe");
-  if(st[0]){st[0].classList.add("s-char");
-    st[0].querySelectorAll(".ln").forEach(l=>{const t=l.textContent;l.setAttribute("aria-label",t);l.textContent="";
-      [...t].forEach((c,i)=>{const sp=document.createElement("span");sp.className="ch";sp.setAttribute("aria-hidden","true");sp.style.setProperty("--c",i);sp.textContent=c;l.appendChild(sp)})})}
   document.documentElement.classList.add("rv-on");
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;
     [...el.children].forEach((c,i)=>c.style.setProperty("--k",Math.min(i,8)));
     el.classList.add("in");io.unobserve(el)}),{rootMargin:"0px 0px -10% 0px",threshold:.12});
   els.forEach(el=>io.observe(el));
+})();
+</script>
+<script>
+/* 情報ページのヘッダー：数字の窓が終わって写真いっぱいになってから、その場でふわっと出す */
+(function(){
+  const g=document.querySelector(".gnav"),h=document.getElementById("i-hero");if(!g||!h)return;
+  let tk=0;const up=()=>{tk=0;g.classList.toggle("show",h.getBoundingClientRect().bottom<=innerHeight*.92)};
+  addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(up)},{passive:true});addEventListener("resize",up);up();
 })();
 </script>
 </body>
