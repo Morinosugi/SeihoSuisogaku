@@ -950,9 +950,6 @@ html,body{overflow-x:clip;max-width:100%}
   .paper .posterrow .shot.poster{margin:0;flex:0 0 auto;width:clamp(260px,24vw,340px)}
   .paper .posterrow .actions{margin:0 0 4px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 }
-
-/* ===== v27j：背景写真は拡大せず、ページと同じ速さで動かす ===== */
-.bgphoto img{transform:none;will-change:auto}
 </style>
 </head>
 <body>
@@ -2006,8 +2003,7 @@ $$('.shot img,.bgphoto img').forEach(i => { const f = () => { if (i.dataset.d) r
     io.observe(ct);
   }else if(ct){ct.textContent=ct.dataset.to}
   const ph=[...document.querySelectorAll(".bgphoto")];
-  const PHOTO_ZOOM=false;   /* 背景写真のスクロール拡大：ページと速さがずれて感じるので止めています。戻すときは true に */
-  if(PHOTO_ZOOM&&ph.length&&!reduce){let tk=0;const up=()=>{tk=0;const vh=innerHeight;ph.forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;const p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.9)));const im=el.firstElementChild;if(im)im.style.transform="scale("+(1.16-.16*p).toFixed(3)+")"})};
+  if(ph.length&&!reduce){let tk=0;const up=()=>{tk=0;const vh=innerHeight;ph.forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;const p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.9)));const im=el.firstElementChild;if(im)im.style.transform="scale("+(1.16-.16*p).toFixed(3)+")"})};
     addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(up)},{passive:true});up()}
 })();
 </script>
