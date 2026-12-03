@@ -950,6 +950,19 @@ html,body{overflow-x:clip;max-width:100%}
   .paper .posterrow .shot.poster{margin:0;flex:0 0 auto;width:clamp(260px,24vw,340px)}
   .paper .posterrow .actions{margin:0 0 4px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 }
+
+/* ===== v27k：2026-12-03 ===== */
+/* 金額は折り返さない */
+.tier .amt{white-space:nowrap}
+/* Instagram：枠線をなくす。カードは「ふわっと浮かぶ」だけにする
+   （右から横に動かすと、横スクロールの幅が一時的に広がり、終わったあとにスクロール位置が右へ戻されてカクッとなっていた） */
+.igi{border:0}
+.rv-on [data-an="cards"]>*{will-change:auto;transition:transform .9s var(--e),opacity .8s ease;transition-delay:calc(var(--k,0)*90ms)}
+.rv-on [data-an="cards"]:not(.in)>*{transform:translate3d(0,18px,0);opacity:0}
+#i-insta .igrid{scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+/* ポスター：小さすぎたので大きく（A判の比率はそのまま） */
+.shot.poster{max-width:min(100%,420px)}
+@media (min-width:860px){.paper .posterrow .shot.poster{width:clamp(320px,32vw,460px)}}
 </style>
 </head>
 <body>
@@ -1114,9 +1127,10 @@ html,body{overflow-x:clip;max-width:100%}
     <p class="lede" data-rv>20周年の演奏会を、地域の皆さまとともに迎えたいと考えています。</p>
     <p data-rv>趣旨にご賛同いただける企業・団体・個人の皆さまに、ご協賛をお願いしております。いただいたご支援は、会場費・記念プログラムの作成費などに大切に使わせていただきます。</p>
     <dl class="sp-sum" data-rv>
-      <div><dt>募集期間</dt><dd>2027年5月31日（月）まで</dd></div>
+      <!-- TODO【未確定】募集期間：確定したら日付を入れる（以前は「2027年5月31日（月）まで」） -->
+      <div><dt>募集期間</dt><dd>〇〇</dd></div>
       <div><dt>ご協賛いただける方</dt><dd>企業・団体・個人</dd></div>
-      <div><dt>お申し込み</dt><dd>このページのフォームから</dd></div>
+      <div><dt>お申し込み</dt><dd>フォーム・DM・お電話</dd></div>
       <div><dt>主催</dt><dd>木曽青峰高校吹奏楽部</dd></div>
     </dl>
     <p class="youkou" data-rv><a class="btn solid" href="/2027/files/youkou.pdf" target="_blank" rel="noopener">募集要項（PDF）を見る</a></p>
@@ -1767,11 +1781,12 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ご協賛のコース。ここを書き換えると、カードとフォームの選択肢の両方が変わります。 */
 const TIERS = [
-  { grp: '個人', name: '個人協賛', amount: '1,000円（一律）', gv: '1000円', perk: '' },
-  { grp: '企業・団体', name: '広告枠 1/8', fig: [1,1], amount: '3,000円', gv: '3000円', perk: 'A4広告枠の1/8' },
-  { grp: '企業・団体', name: '広告枠 1/4', fig: [2,1], amount: '5,000円', gv: '5000円', perk: 'A4広告枠の1/4' },
-  { grp: '企業・団体', name: '広告枠 1/2', fig: [2,2], amount: '10,000円', gv: '10000円', perk: 'A4広告枠の1/2' },
-  { grp: '企業・団体', name: '広告枠 1/1', fig: [2,4], amount: '20,000円', gv: '20000円', perk: 'A4広告枠の全面' }
+  /* TODO【未確定】金額：確定したら amount を直す（以前は 個人1,000円／1/8 3,000円／1/4 5,000円／1/2 10,000円／1/1 20,000円）。gv はGoogleフォームの選択肢と合わせた値なので、フォーム側の選択肢と一緒に直す */
+  { grp: '個人', name: '個人協賛', amount: '〇〇円', gv: '1000円', perk: '' },
+  { grp: '企業・団体', name: '広告枠 1/8', fig: [1,1], amount: '〇〇円', gv: '3000円', perk: 'A4広告枠の1/8' },
+  { grp: '企業・団体', name: '広告枠 1/4', fig: [2,1], amount: '〇〇円', gv: '5000円', perk: 'A4広告枠の1/4' },
+  { grp: '企業・団体', name: '広告枠 1/2', fig: [2,2], amount: '〇〇円', gv: '10000円', perk: 'A4広告枠の1/2' },
+  { grp: '企業・団体', name: '広告枠 1/1', fig: [2,4], amount: '〇〇円', gv: '20000円', perk: 'A4広告枠の全面' }
 ];
 /* Googleフォームへ、このページのフォームから直接送る設定。action は、フォームURLの /viewform を /formResponse にしたものです。
    E … Googleフォームの質問ID（フォームの name="entry.数字" と同じ）。gv … コースの選択肢は、Googleフォーム側の文言と一字一句同じにしてください */
