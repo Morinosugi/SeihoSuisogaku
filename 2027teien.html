@@ -964,6 +964,7 @@ html,body{overflow-x:clip;max-width:100%}
 .shot.poster{max-width:min(100%,420px)}
 @media (min-width:860px){.paper .posterrow .shot.poster{width:clamp(320px,32vw,460px)}}
 </style>
+<script>/* 更新（再読み込み）したら、ブラウザが前の位置を覚えて戻さず、いつも最初から始める。部分リンク（#i-… など）のときは、その場所へ */try{history.scrollRestoration="manual"}catch(e){}if(!location.hash)addEventListener("pageshow",function(){scrollTo(0,0)});</script>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -1144,7 +1145,7 @@ html,body{overflow-x:clip;max-width:100%}
       <div><dt>個人の方</dt><dd>お名前を、演奏会のエンドロールとパンフレットに掲載します。掲載をご希望でない方は、お申し込みの際にお知らせください。</dd></div>
       <div><dt>企業・団体の方</dt><dd>ご選択の広告枠で、広告をパンフレットに掲載します。お名前も、エンドロールに掲載します。</dd></div>
       <div><dt>広告データ</dt><dd>企業・団体の方は、<a class="inl" href="/2027/files/youkou.pdf" target="_blank" rel="noopener">募集要項（PDF）</a>と、広告枠のひな形（PDF）をご利用ください。指定のサイズでお作りください。<span class="dl"><a href="/2027/files/ad-1-8.pdf" download>1/8</a><a href="/2027/files/ad-1-4.pdf" download>1/4</a><a href="/2027/files/ad-1-2.pdf" download>1/2</a><a href="/2027/files/ad-1-1.pdf" download>1/1</a></span>完成した広告は、印刷したものを部員に渡していただくか、メールでご提出ください。提出先と期限は、お申し込み後のご連絡でご案内します。</dd></div>
-      <div><dt>お支払い</dt><dd>部員を通じてお支払いいただくか、銀行振込をご利用ください。振込先と期限は、お申し込み後のご連絡でご案内します。</dd></div>
+      <div><dt>お支払い</dt><dd>部員を通じてお支払いいただくか、銀行振込をご利用ください。振込先と期限は、お申し込み後のご連絡でご案内します。領収書を発行します。</dd></div>
     </dl>
 
     <h3 class="sp-h" data-rv>お申し込みの流れ</h3>
@@ -1184,7 +1185,7 @@ html,body{overflow-x:clip;max-width:100%}
     </div>
     <div class="iw">
     <h3 class="mini" data-rv style="margin-top:56px">ご来場のみなさまへ</h3>
-    <div class="accs" data-rv><details class="acc" name="acc"><summary><span>行き方</span><i aria-hidden="true"></i></summary><p>JR中央西線 日義駅から車で約5分。お車の方は中央道から国道19号で約40分です。</p><p><a class="inl" href="https://www.kisoji.com/chiikishinko/kiso-bus/documents/02ak-kisokoma2610.pdf" target="_blank" rel="noopener">木曽バスの時刻表（PDF）</a></p></details><details class="acc" name="acc"><summary><span>お車の方</span><i aria-hidden="true"></i></summary><p>無料駐車場があります（約100台）。満車の場合は係の案内に従ってください。</p></details><details class="acc" name="acc"><summary><span>持ち物</span><i aria-hidden="true"></i></summary><p>上ばきは不要です。</p></details><details class="acc" name="acc"><summary><span>撮影・録音</span><i aria-hidden="true"></i></summary><p>演奏中の撮影・録音はご遠慮ください。</p></details><details class="acc" name="acc"><summary><span>車いすの方へ</span><i aria-hidden="true"></i></summary><p>車いす席があります。入口で係にお声がけください。</p></details><details class="acc" name="acc"><summary><span>雨のとき</span><i aria-hidden="true"></i></summary><p>部の公式サイトとInstagramでお知らせします。</p></details></div>
+    <div class="accs" data-rv><details class="acc" name="acc"><summary><span>行き方</span><i aria-hidden="true"></i></summary><p>JR中央西線 日義駅から車で約5分。お車の方は中央道から国道19号で約40分です。</p><p><a class="inl" href="https://www.kisoji.com/chiikishinko/kiso-bus/documents/02ak-kisokoma2610.pdf" target="_blank" rel="noopener">木曽バスの時刻表（PDF）</a></p></details><details class="acc" name="acc"><summary><span>お車の方</span><i aria-hidden="true"></i></summary><p>無料駐車場があります（約100台）。</p></details><details class="acc" name="acc"><summary><span>持ち物</span><i aria-hidden="true"></i></summary><p>上ばきは不要です。</p></details><details class="acc" name="acc"><summary><span>撮影・録音</span><i aria-hidden="true"></i></summary><p>演奏中の撮影・録音はご遠慮ください。</p></details><details class="acc" name="acc"><summary><span>車いすの方へ</span><i aria-hidden="true"></i></summary><p>車いす席があります。入口で係にお声がけください。</p></details><details class="acc" name="acc"><summary><span>雨のとき</span><i aria-hidden="true"></i></summary><p>部の公式サイトとInstagramでお知らせします。</p></details></div>
   </div></section>
 
   <section class="isec fin"><div class="iw">
@@ -1205,7 +1206,8 @@ html,body{overflow-x:clip;max-width:100%}
   </div>
 
   <footer class="ifoot"><div class="iw">
-    <p>主催：木曽青峰高校吹奏楽部 後援：木曽町教育委員会</p>
+    <!-- 後援をいただいたら、「後援：〇〇」をここに足す（以前は「後援：木曽町教育委員会」。未取得のため消した） -->
+    <p>主催：木曽青峰高校吹奏楽部</p>
     <p>お問い合わせ：木曽青峰高校　<a href="tel:0264222119">TEL 0264-22-2119</a>（代表）</p>
     <p>年表の出典：Musica Bella 吹奏楽コンクールデータベース（長野県木曽青峰高等学校）をもとに作成しました。</p>
     <p><a href="https://seihosuisogaku.morinosugi.com/" target="_blank" rel="noopener">部の公式サイト</a>　© 木曽青峰高校吹奏楽部</p>
