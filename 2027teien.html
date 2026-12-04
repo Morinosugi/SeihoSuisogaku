@@ -974,6 +974,27 @@ html,body{overflow-x:clip;max-width:100%}
 
 /* ===== v28b：縦書きの中の数字は、押し込まず、そのままの大きさで横向きに置く（120・12月・20周年など） ===== */
 .photo .vblock .hn,.photo .vblock .tcy{display:inline-block;writing-mode:horizontal-tb;text-combine-upright:none;line-height:1;letter-spacing:0;margin:.12em 0;font-family:var(--serif);font-size:1.06em}
+
+/* ===== v29：2026-12-04 夜 ===== */
+/* 概要の表：項目の数に合わせて列を決める（3項目でも4項目でも、幅いっぱいに並ぶ）。スマホは2列で、最後が1つ余るときは横いっぱい */
+@media (min-width:860px){.sp-sum{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}}
+@media (max-width:859px){.sp-sum>div:last-child:nth-child(odd){grid-column:1/-1}}
+/* お申し込みの流れ：項目の数に合わせて並べる（4つなら横に4つ、中くらいの幅は2つずつ、スマホは1つずつ）。上の見出しの線と二重にならないよう、線は細くする */
+.steps{margin-top:0;row-gap:8px}
+.steps li{text-wrap:pretty;word-break:auto-phrase}
+.sheet .steps li{border-top:1px solid #c4d2df!important}
+@media (min-width:860px){.steps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}}
+@media (min-width:701px) and (max-width:859px){.steps{grid-template-columns:repeat(2,1fr)}}
+/* スマホの「部について」：文字は縮めず、はみ出す分は横にスクロールする（縦書きは、右から左へ読む向きにスクロール） */
+.vhint{display:none}
+@media (max-width:700px){
+  .photo .vblock.scrollable{-webkit-overflow-scrolling:touch;scroll-snap-type:none}
+  .photo .vblock.scrollable+.vhint{display:block;margin:10px 0 0;font:500 12px var(--font);letter-spacing:.18em;color:rgba(255,255,255,.85)}
+  .photo .vblock.moved+.vhint{display:none}
+}
+
+/* ===== v29b：ひとこと3つ：字詰め（palt）はせず、文字の間隔をゆったり広げる（0.08em → 0.12em） ===== */
+.stmt .st{letter-spacing:.12em}
 </style>
 <script>/* 更新（再読み込み）したら、ブラウザが前の位置を覚えて戻さず、いつも最初から始める。部分リンク（#i-… など）のときは、その場所へ */try{history.scrollRestoration="manual"}catch(e){}if(!location.hash)addEventListener("pageshow",function(){scrollTo(0,0)});</script>
 </head>
@@ -1080,7 +1101,7 @@ html,body{overflow-x:clip;max-width:100%}
   </div></section>
 
   <!-- ひとこと＋写真の区切り。写真は src を書き換えるだけで入れ替わります -->
-  <section class="stmt ph"><figure class="bgphoto"><img src="2027/teien/03.jpg" alt="中庭での演奏" style="object-position:50% 50%" loading="lazy"></figure><p class="st"><span class="ln" style="--i:0">木曽の地で、</span><span class="ln" style="--i:1">20年、音を重ねてきました。</span></p></section>
+  <section class="stmt ph"><figure class="bgphoto"><img src="2027/teien/03.jpg" alt="中庭での演奏" style="object-position:50% 50%" loading="lazy"></figure><p class="st"><span class="ln" style="--i:0">木曽の地で</span><span class="ln" style="--i:1">20年、音を重ねてきました。</span></p></section>
 
   <!-- 01 部について（メッセージと紹介） -->
   <section class="isec photo" id="i-msg">
@@ -2148,6 +2169,9 @@ $$('.shot img,.bgphoto img').forEach(i => { const f = () => { if (i.dataset.d) r
 (function(){
   const box=document.querySelector("#i-msg .vblock"),iw=document.querySelector("#i-msg .iw");if(!box||!iw)return;
   const acts=iw.querySelector(".acts");
+  const mobile=matchMedia("(max-width:700px)").matches;
+  const hint=document.createElement("p");hint.className="vhint";hint.setAttribute("aria-hidden","true");hint.textContent="← 左へスクロールすると、続きが読めます";box.after(hint);
+  box.addEventListener("scroll",()=>{if(Math.abs(box.scrollLeft)>12)box.classList.add("moved")},{passive:true});
   function avail(){
     const cs=getComputedStyle(iw);
     let w=iw.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0);
@@ -2157,12 +2181,15 @@ $$('.shot img,.bgphoto img').forEach(i => { const f = () => { if (i.dataset.d) r
   function fits(){return box.scrollWidth<=avail()+1}
   function fit(){
     const st=box.style;st.removeProperty("--vh");st.removeProperty("--fs");
+    box.classList.remove("scrollable");
     if(fits())return;
     const H=innerHeight,max=Math.max(420,Math.min(H*.86,820));
     for(let h=Math.max(420,H*.64);h<=max;h+=Math.max(20,H*.04)){st.setProperty("--vh",Math.round(h)+"px");if(fits())return}
     st.setProperty("--vh",Math.round(max)+"px");
-    for(const f of [.94,.88,.82,.76,.7]){st.setProperty("--fs",f);if(fits())return}
-    /* 最小まで小さくしても入らないときは、このまま。横にスクロールできる */
+    if(mobile)box.classList.add("scrollable");
+    if(!mobile){for(const f of [.94,.88,.82,.76,.7]){st.setProperty("--fs",f);if(fits())return}}
+    /* スマホ、または最小まで小さくしても入らないとき：このまま。横にスクロールできる */
+    box.classList.add("scrollable");
   }
   let t=0;const go=()=>{clearTimeout(t);t=setTimeout(fit,80)};
   addEventListener("resize",go);addEventListener("load",fit);
