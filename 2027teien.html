@@ -11,14 +11,14 @@
 <link rel="canonical" href="https://seihosuisogaku.morinosugi.com/2027teien/">
 <meta property="og:url" content="https://seihosuisogaku.morinosugi.com/2027teien/">
 <meta property="og:site_name" content="木曽青峰高校吹奏楽部">
-<!-- 書き換え：og:image（1200×630px）が用意できたら、下の2行を足してください
-<meta property="og:image" content="https://seihosuisogaku.morinosugi.com/2027teien/ogp.jpg">
-<meta name="twitter:card" content="summary_large_image"> -->
+<meta property="og:image" content="https://seihosuisogaku.morinosugi.com/2027teien/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://seihosuisogaku.morinosugi.com/2027teien/og-image.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="木曽青峰高校20周年記念演奏会">
 <meta property="og:description" content="2027年7月25日、木曽文化公園文化ホール。入場無料。山から川へ、そして海へ。20年のあゆみをたどる特設ページです。">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Event",
 "name":"木曽青峰高校20周年記念演奏会",
@@ -1004,6 +1004,28 @@ html,body{overflow-x:clip;max-width:100%}
   #i-msg .vblock h2{font-size:36px}
   #i-msg .acts{margin-top:56px}   /* 「部の公式サイトへ」：文章から離す */
 }
+
+/* v31: スマホの感謝文・フォームのシート化・余白 */
+.dgrab{display:none}
+.dbox .submit{margin-bottom:0}
+.dbox .fnote{margin-top:32px !important}
+#fsInfo{scroll-margin-top:56px}
+@media (max-width:700px){
+  #i-msg .vblock{height:min(74svh,660px)}
+  .dlg{max-height:none}
+  .dbox{max-height:var(--sheet,84svh);transition:max-height .28s cubic-bezier(.2,.8,.2,1)}
+  .dbox.dragging{transition:none}
+  .dbox.full{border-radius:0}
+  .dgrab{display:block;position:sticky;top:0;z-index:4;height:30px;margin:-22px 0 -8px;touch-action:none;cursor:grab}
+  .dgrab i{display:block;width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.55);margin:12px auto 0}
+}
+
+/* v32: フォームの選択肢：選んだものを白、選んでいないものを濃い紺に */
+.dbox .rad span{background:#052a52;color:#fff;border:2px solid rgba(255,255,255,.28)}
+.dbox .rad span::before{border-color:rgba(255,255,255,.75);background-color:transparent}
+@media (hover:hover){.dbox .rad:hover input:not(:checked)+span{background:#0a3a70;border-color:rgba(255,255,255,.7)}}
+.dbox .rad input:checked+span{background:#fff;border-color:#fff;color:#083d74;font-weight:700}
+.dbox .rad input:checked+span::before{border-color:#083d74;background-color:#083d74}
 </style>
 <script>/* スマホ：アドレスバーが出入りして「高さだけ少し変わった」ときは、resize の知らせを止める（背景や縦書きの作り直しで、カクッとなるのを防ぐ）。向きを変えた（幅が変わった）ときは、通す */(function(){var w=innerWidth,h=innerHeight,coarse=matchMedia("(pointer:coarse)").matches;addEventListener("resize",function(e){var nw=innerWidth,nh=innerHeight;if(coarse&&nw===w&&Math.abs(nh-h)<=220){h=nh;e.stopImmediatePropagation();return}w=nw;h=nh},true)})();</script>
 <script>/* 更新（再読み込み）したら、ブラウザが前の位置を覚えて戻さず、いつも最初から始める。部分リンク（#i-… など）のときは、その場所へ */try{history.scrollRestoration="manual"}catch(e){}if(!location.hash)addEventListener("pageshow",function(){scrollTo(0,0)});</script>
@@ -1087,7 +1109,7 @@ html,body{overflow-x:clip;max-width:100%}
       <p class="hero-k">木曽青峰高校吹奏楽部　<span>20TH ANNIVERSARY</span></p>
       <div class="hero-t">
         <h2 class="lh">木曽青峰高校<br>20周年記念演奏会</h2>
-        <p>2027 · SUNDAY　木曽文化公園文化ホール　入場無料</p>
+        <p>2027　木曽文化公園文化ホール</p>
       </div>
       <span class="hero-s" aria-hidden="true">SCROLL</span>
     </div>
@@ -1172,7 +1194,6 @@ html,body{overflow-x:clip;max-width:100%}
   <!-- 04 ご協賛のお願い。コースの内容は、下の script の TIERS を書き換えると、カードとフォームの両方に出ます -->
   <section class="isec sheet" id="i-sponsor"><div class="iw">
     <header class="shead" data-rv><div><span class="en">SPONSORS</span><h2 class="sh">ご協賛のお願い</h2></div></header>
-    <p class="lede" data-rv>素晴らしい演奏会を成功させたい。</p>
     <p data-rv>演奏会開催に当たり、会場所費用や記念プログラムの制作費など、多くの費用が必要となります。
       つきましては、演奏会の趣旨にご賛同いただける皆さまに、ご協賛という形でお力添えをいただけましたら幸いです。</p>
     <dl class="sp-sum" data-rv>
@@ -1267,7 +1288,8 @@ html,body{overflow-x:clip;max-width:100%}
 <!-- 協賛のお申し込みフォーム（ポップアップ） -->
 <dialog id="formDlg" class="dlg" aria-labelledby="dlgT">
   <div class="dbox">
-    <button type="button" class="dclose" id="dlgClose" aria-label="閉じる">×</button>
+    <div class="dgrab" id="dgrab" aria-hidden="true"><i></i></div>
+        <button type="button" class="dclose" id="dlgClose" aria-label="閉じる">×</button>
     <p class="dsub">SPONSORS</p>
     <h2 id="dlgT">ご協賛のお申し込み</h2>
     <form id="sponsor-form" novalidate>
@@ -1320,7 +1342,7 @@ html,body{overflow-x:clip;max-width:100%}
         <div class="fld" style="margin-top:0"><textarea id="f-msg" name="msg" rows="4" aria-label="ご質問・メッセージ" enterkeyhint="done"></textarea></div>
       </fieldset>
       <div class="hp" aria-hidden="true"><label>Webサイト<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <button class="btn solid submit" type="submit" id="fsubmit">この内容で申し込む</button>
+      <button class="btn solid submit" type="submit" id="fsubmit">申し込む</button>
       <p class="fnote">いただいた情報は、ご協賛のご連絡にのみ使います。</p>
       <div class="status" id="fstatus" role="status" aria-live="polite" hidden></div>
     </form>
@@ -1890,6 +1912,7 @@ function openForm(i) {
   if (typeof i !== 'number') { const kr = [...form.querySelectorAll('input[name="' + E.kind + '"]')].find(x => x.value === curG); if (kr) { kr.checked = true; syncKind(); } }
   if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
   document.documentElement.classList.add('modal');
+  if (typeof i === 'number') requestAnimationFrame(() => { const bx = dlg.querySelector('.dbox'), t = $('#fsInfo'); if (bx && t && !t.hidden) bx.scrollTo({ top: Math.max(0, t.offsetTop - 56), behavior: 'smooth' }); });   // コースから入ったら 03 まで送る
 }
 const pick = openForm;
 dlg.addEventListener('close', () => document.documentElement.classList.remove('modal'));
@@ -2203,6 +2226,26 @@ $$('.shot img,.bgphoto img').forEach(i => { const f = () => { if (i.dataset.d) r
   addEventListener("resize",go);addEventListener("load",fit);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
   fit();
+})();
+</script>
+<script>
+/* フォームを下からのシートに：つまみを上へドラッグで広げる／下へで縮める・閉じる */
+(function(){
+  const dlg=document.getElementById('formDlg'),bx=dlg&&dlg.querySelector('.dbox'),g=document.getElementById('dgrab');if(!bx||!g)return;
+  const mq=matchMedia('(max-width:700px)');let sy=0,sh=0,dragging=false;
+  const full=()=>innerHeight,def=()=>Math.round(innerHeight*.84);
+  function set(h,isFull){bx.style.setProperty('--sheet',h+'px');bx.classList.toggle('full',!!isFull)}
+  function reset(){bx.style.removeProperty('--sheet');bx.classList.remove('full','dragging')}
+  g.addEventListener('pointerdown',e=>{if(!mq.matches)return;dragging=true;sy=e.clientY;sh=bx.getBoundingClientRect().height;bx.classList.add('dragging');g.setPointerCapture(e.pointerId)});
+  g.addEventListener('pointermove',e=>{if(!dragging)return;set(Math.min(full(),Math.max(120,sh+(sy-e.clientY))),false)});
+  function end(e){if(!dragging)return;dragging=false;bx.classList.remove('dragging');
+    const h=bx.getBoundingClientRect().height,moved=Math.abs(e.clientY-sy);
+    if(moved<6){const isF=bx.classList.contains('full');isF?(set(def(),false)):set(full(),true);return}
+    if(h<def()*.7){reset();dlg.close();return}
+    if(h>def()+40)set(full(),true);else{set(def(),false)}}
+  g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
+  dlg.addEventListener('close',reset);
+  dlg.addEventListener('toggle',()=>{if(dlg.open)reset()});
 })();
 </script>
 </body>
